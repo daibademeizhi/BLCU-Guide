@@ -1,0 +1,459 @@
+# -*- coding: utf-8 -*-
+"""把 docs/*.md 编译成单文件预览页 preview/index.html（零依赖，可直接双击打开）。"""
+import io, os, re, html, base64
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DOCS = [
+    ("01", "初来乍到", "从收到录取通知书，到能在学校里不迷路地吃上第一顿饭。"),
+    ("02", "日常生活", "吃、住、洗、买、行、医，以及校园网。"),
+    ("03", "学习生活", "教务、选课、课程评价、成绩、综测、奖学金、图书馆。"),
+    ("04", "其他技巧", "那些「早知道就好了」的事。"),
+    ("05", "资源与入口", "只列总入口，不堆一长串子页面。"),
+]
+
+TODO_RE = re.compile(r"【待填[：:][^】]*】|【待填】")
+
+
+def _img(m):
+    alt, src = m.group(1), m.group(2)
+    if re.match(r"^https?://", src):
+        return '<img src="%s" alt="%s" loading="lazy">' % (src, alt)
+    cands = [os.path.normpath(os.path.join(ROOT, "docs", src)), os.path.normpath(os.path.join(ROOT, src))]
+    path = next((c for c in cands if os.path.isfile(c)), cands[-1])
+    try:
+        data = io.open(path, "rb").read()
+    except OSError:
+        return '<span class="todo">[图片缺失：%s]</span>' % src
+    ext = os.path.splitext(path)[1].lower()
+    mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+            ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}.get(ext, "application/octet-stream")
+    return '<img src="data:%s;base64,%s" alt="%s" loading="lazy">' % (mime, base64.b64encode(data).decode("ascii"), alt)
+
+
+def inline(s: str) -> str:
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", _img, s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"<(https?://[^>\s]+)>", r'<a href="\1">\1</a>', s)
+    s = TODO_RE.sub(lambda m: '<span class="todo">%s</span>' % m.group(0), s)
+    return s
+
+
+def parse(path):
+    lines = io.open(path, encoding="utf-8").read().split("\n")
+    blocks, i, n = [], 0, len(lines)
+    while i < n:
+        ln = lines[i]
+        st = ln.strip()
+        if not st:
+            i += 1
+            continue
+        if st.startswith("```"):
+            i += 1
+            buf = []
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            i += 1
+            blocks.append(("code", "\n".join(buf)))
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)$", st)
+        if m:
+            blocks.append(("h%d" % len(m.group(1)), m.group(2).strip()))
+            i += 1
+            continue
+        if re.match(r"^-{3,}$", st) or re.match(r"^\*{3,}$", st):
+            blocks.append(("hr", ""))
+            i += 1
+            continue
+        if st.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip()[1:].strip())
+                i += 1
+            paras, cur = [], []
+            for x in buf:
+                if x:
+                    cur.append(x)
+                elif cur:
+                    paras.append(" ".join(cur)); cur = []
+            if cur: paras.append(" ".join(cur))
+            blocks.append(("quote", paras))
+            continue
+        if st.startswith("|"):
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append(lines[i].strip())
+                i += 1
+            blocks.append(("table", rows))
+            continue
+        m = re.match(r"^[-*+]\s+(.*)$", st)
+        if m:
+            items = []
+            while i < n:
+                s2 = lines[i].strip()
+                m2 = re.match(r"^[-*+]\s+(.*)$", s2)
+                if not m2:
+                    break
+                items.append(m2.group(1))
+                i += 1
+            blocks.append(("ul", items))
+            continue
+        m = re.match(r"^\d+[.)]\s+(.*)$", st)
+        if m:
+            items = []
+            while i < n:
+                s2 = lines[i].strip()
+                m2 = re.match(r"^\d+[.)]\s+(.*)$", s2)
+                if not m2:
+                    break
+                items.append(m2.group(1))
+                i += 1
+            blocks.append(("ol", items))
+            continue
+        buf = [st]
+        i += 1
+        while i < n:
+            s2 = lines[i].strip()
+            if (not s2 or s2.startswith(("#", ">", "|", "- ", "* ", "+ ", "```"))
+                    or re.match(r"^\d+[.)]\s", s2) or re.match(r"^-{3,}$", s2)):
+                break
+            buf.append(s2)
+            i += 1
+        blocks.append(("p", " ".join(buf)))
+    return blocks
+
+
+def render_list(items):
+    out = ['<ul class="list">']
+    for it in items:
+        chk = re.match(r"^\[([ xX])\]\s*(.*)$", it)
+        if chk:
+            box = "☑" if chk.group(1).lower() == "x" else "☐"
+            out.append('<li class="task"><span class="box">%s</span>%s</li>' % (box, inline(chk.group(2))))
+        else:
+            out.append("<li>%s</li>" % inline(it))
+    out.append("</ul>")
+    return "".join(out)
+
+
+def render_table(rows):
+    cells = []
+    for r in rows:
+        r = r.strip().strip("|")
+        cells.append([c.strip() for c in r.split("|")])
+    if len(cells) >= 2 and all(re.match(r"^:?-{2,}:?$", c) for c in cells[1] if c):
+        head, body = cells[0], cells[2:]
+    else:
+        head, body = None, cells
+    out = ['<div class="table-wrap"><table>']
+    if head:
+        out.append("<thead><tr>" + "".join("<th>%s</th>" % inline(c) for c in head) + "</tr></thead>")
+    out.append("<tbody>")
+    for row in body:
+        out.append("<tr>" + "".join("<td>%s</td>" % inline(c) for c in row) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "".join(out)
+
+
+def render_blocks(blocks):
+    out = []
+    for kind, val in blocks:
+        if kind == "p":
+            out.append("<p>%s</p>" % inline(val))
+        elif kind == "ul":
+            out.append(render_list(val))
+        elif kind == "ol":
+            out.append('<ol class="list">' + "".join("<li>%s</li>" % inline(x) for x in val) + "</ol>")
+        elif kind == "quote":
+            out.append('<blockquote>' + "".join("<p>%s</p>" % inline(p) for p in val) + "</blockquote>")
+        elif kind == "table":
+            out.append(render_table(val))
+        elif kind == "code":
+            out.append("<pre><code>%s</code></pre>" % html.escape(val))
+        elif kind == "hr":
+            out.append("<hr>")
+        elif kind == "h4":
+            out.append("<h4>%s</h4>" % inline(val))
+    return "".join(out)
+
+
+def build_doc(code, cn, lead):
+    path = os.path.join(ROOT, "docs", "%s-%s.md" % (code, cn))
+    blocks = parse(path)
+    doc = {"code": code, "cn": cn, "lead": lead, "chapters": []}
+    pre = []
+    ch = None
+    item = None
+    for kind, val in blocks:
+        if kind == "h1":
+            continue
+        if kind == "h2":
+            ch = {"title": val, "blocks": [], "items": []}
+            doc["chapters"].append(ch)
+            item = None
+            continue
+        if kind == "h3":
+            if ch is None:
+                ch = {"title": cn, "blocks": [], "items": []}
+                doc["chapters"].append(ch)
+            item = {"title": val, "blocks": [], "explicit": None}
+            m = re.match(r"^(\d+(?:\.\d+)+)\s+(.*)$", val)
+            if m:
+                item["explicit"] = m.group(1)
+                item["title"] = m.group(2).strip()
+            ch["items"].append(item)
+            continue
+        if ch is None:
+            pre.append((kind, val))
+        elif item is not None:
+            item["blocks"].append((kind, val))
+        else:
+            ch["blocks"].append((kind, val))
+    doc["pre_html"] = render_blocks(pre)
+    for ch in doc["chapters"]:
+        while ch["blocks"] and ch["blocks"][0][0] == "hr":
+            ch["blocks"].pop(0)
+        while ch["blocks"] and ch["blocks"][-1][0] == "hr":
+            ch["blocks"].pop()
+        ch["intro_html"] = render_blocks(ch["blocks"])
+        for it in ch["items"]:
+            while it["blocks"] and it["blocks"][0][0] == "hr":
+                it["blocks"].pop(0)
+            while it["blocks"] and it["blocks"][-1][0] == "hr":
+                it["blocks"].pop()
+            it["html"] = render_blocks(it["blocks"])
+    return doc
+
+
+docs = [build_doc(c, n, l) for c, n, l in DOCS]
+
+total = sum(len(ch["items"]) for d in docs for ch in d["chapters"])
+todo_items = sum(1 for d in docs for ch in d["chapters"] for it in ch["items"] if TODO_RE.search(it["html"]))
+pct = round((total - todo_items) / total * 100) if total else 0
+
+toc, main = [], []
+for d in docs:
+    dnum = {"01": "一", "02": "二", "03": "三", "04": "四", "05": "五"}[d["code"]]
+    toc.append('<div class="toc-part"><a class="toc-part-link" href="#p%s"><span>%s</span>%s</a>' % (d["code"], dnum, d["cn"]))
+    toc.append('<div class="toc-items">')
+    for ci, ch in enumerate(d["chapters"]):
+        cid = "p%s-c%d" % (d["code"], ci)
+        toc.append('<a class="toc-ch" href="#%s">%s</a>' % (cid, inline(ch["title"])))
+        if ch["items"]:
+            toc.append('<div class="toc-sub">')
+            for ii, it in enumerate(ch["items"]):
+                iid = "%s-i%d" % (cid, ii)
+                num = it["explicit"] or ""
+                toc.append('<a class="toc-item" href="#%s"><i>%s</i>%s</a>' % (iid, num, inline(it["title"])))
+            toc.append("</div>")
+    toc.append("</div></div>")
+
+    main.append('<section class="part" id="p%s">' % d["code"])
+    main.append('<header class="part-head"><div class="part-kicker">PART %s / 05</div><h1>%s<span>%s</span></h1><p>%s</p></header>'
+                % (d["code"], dnum, d["cn"], inline(d["lead"])))
+    if d["pre_html"]:
+        main.append('<div class="part-pre">%s</div>' % d["pre_html"])
+    for ci, ch in enumerate(d["chapters"]):
+        cid = "p%s-c%d" % (d["code"], ci)
+        main.append('<section class="chapter" id="%s">' % cid)
+        main.append('<h2 class="chapter-title">%s</h2>' % inline(ch["title"]))
+        if ch["intro_html"]:
+            main.append('<div class="chapter-intro">%s</div>' % ch["intro_html"])
+        for ii, it in enumerate(ch["items"]):
+            iid = "%s-i%d" % (cid, ii)
+            todo_n = len(TODO_RE.findall(it["html"]))
+            badge = it["explicit"] or "—"
+            ghost = "" if it["explicit"] else " ghost"
+            status = ('<span class="chip done">已写</span>' if todo_n == 0
+                      else '<span class="chip todo">待补 %d</span>' % todo_n)
+            main.append('<article class="card open" id="%s" data-todo="%d">' % (iid, todo_n))
+            main.append('<div class="card-head"><span class="num%s">%s</span><h3>%s</h3>%s<span class="fold">−</span></div>'
+                        % (ghost, badge, inline(it["title"]), status))
+            main.append('<div class="card-body"><div class="card-inner">%s</div></div>' % it["html"])
+            main.append("</article>")
+        main.append("</section>")
+    main.append("</section>")
+
+CSS = """
+:root{--paper:#f2efe8;--ink:#141414;--muted:#6f6a5f;--line:#141414;--card:#fbf9f4;--accent:#f04b1c;--yellow:#f2c94c;--green:#2f6f4e;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.86em;background:#e9e4d8;padding:.1em .35em;border:1px solid #d8d1c0}
+.wrap{display:grid;grid-template-columns:288px minmax(0,1fr);max-width:1440px;margin:0 auto}
+/* sidebar */
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--ink);padding:26px 22px 60px;background:var(--paper)}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.02em;line-height:1.25}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:400;margin-top:6px}
+.stat{margin:18px 0 10px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.bar{height:6px;border:1px solid var(--ink);background:#fff;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--accent);width:__PCT__%}
+.search{width:100%;border:1px solid var(--ink);background:#fff;padding:8px 10px;font:inherit;font-size:13px;margin-bottom:8px;outline:none}
+.search:focus{box-shadow:3px 3px 0 var(--ink)}
+.filters{display:flex;gap:6px;margin-bottom:18px}
+.filters button{flex:1;border:1px solid var(--ink);background:transparent;font:inherit;font-size:11px;padding:5px 4px;cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--paper)}
+.toc-part{margin-bottom:4px}
+.toc-part-link{display:flex;gap:8px;align-items:baseline;font-weight:800;font-size:13px;padding:7px 0;border-top:1px solid #cfc8b8;margin-top:8px}
+.toc-part-link span{font-family:ui-monospace,monospace;font-size:10px;color:var(--accent)}
+.toc-ch{display:block;font-size:12px;color:var(--muted);padding:2px 0 2px 16px}
+.toc-ch:hover,.toc-item:hover{color:var(--accent)}
+.toc-sub{padding:2px 0 4px 16px;border-left:1px solid #d8d1c0;margin-left:6px}
+.toc-item{display:block;font-size:11px;color:#8a8477;padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item i{font-family:ui-monospace,monospace;font-style:normal;font-size:9px;color:#b0a999;margin-right:5px}
+.toc-item.active,.toc-ch.active{color:var(--accent);font-weight:700}
+/* main */
+main{padding:0 54px 120px;min-width:0}
+.part-head{padding:74px 0 30px;border-bottom:3px solid var(--ink);margin-bottom:34px}
+.part-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.24em;color:var(--accent);margin-bottom:10px}
+.part-head h1{font-size:44px;line-height:1.05;margin:0 0 14px;letter-spacing:-.045em;font-weight:900}
+.part-head h1 span{margin-left:14px;font-size:30px;color:var(--muted);font-weight:700}
+.part-head p{margin:0;color:var(--muted);max-width:640px;font-size:14px}
+.part-pre{margin:0 0 26px;color:var(--muted);font-size:13px}
+.chapter{margin:0 0 46px;scroll-margin-top:20px}
+.chapter-title{font-size:24px;letter-spacing:-.02em;margin:0 0 12px;font-weight:900;display:flex;align-items:center;gap:12px}
+.chapter-title:after{content:"";flex:1;height:1px;background:var(--ink);opacity:.25}
+.chapter-intro{color:#4a463d;font-size:14px;margin:0 0 16px}
+.card{border:1px solid var(--ink);background:var(--card);margin:0 0 10px;transition:box-shadow .15s}
+.card:hover{box-shadow:4px 4px 0 rgba(20,20,20,.9)}
+.card-head{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;user-select:none}
+.num{font-family:ui-monospace,monospace;font-size:10px;background:var(--ink);color:var(--paper);padding:3px 6px;min-width:42px;text-align:center;letter-spacing:.04em}
+.num.ghost{background:transparent;color:#a8a193;border:1px solid #d8d1c0}
+.card{scroll-margin-top:16px}
+.card-head h3{font-size:15px;margin:0;font-weight:700;flex:1;letter-spacing:-.01em}
+.chip{font-size:10px;padding:2px 7px;border:1px solid;white-space:nowrap}
+.chip.done{color:var(--green);border-color:var(--green)}
+.chip.todo{color:#8a6d00;border-color:var(--yellow);background:#fdf3cf}
+.fold{font-family:ui-monospace,monospace;color:var(--muted);width:14px;text-align:center}
+.card-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .2s ease}
+.card:not(.open) .card-body{grid-template-rows:0fr}
+.card-inner{overflow:hidden;padding:0 16px}
+.card.open .card-inner{padding:0 16px 14px}
+.card-inner>*:first-child{margin-top:0}
+.card-inner>*:last-child{margin-bottom:0}
+.card-inner p{margin:.55em 0;font-size:14px}
+strong{font-weight:800}
+.list{margin:.5em 0;padding-left:1.25em}
+.list li{margin:.22em 0;font-size:14px}
+.list li.task{list-style:none;margin-left:-1.1em}
+.box{font-family:ui-monospace,monospace;margin-right:.45em;color:var(--accent)}
+blockquote{margin:.7em 0;padding:9px 13px;border-left:3px solid var(--accent);background:#f6efe2;font-size:13px}
+blockquote p{margin:.2em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid #cfc8b8;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-weight:700;font-size:12px;white-space:nowrap}
+hr{border:0;border-top:1px dashed #c9c2b2;margin:1.1em 0}
+.todo{background:#fdf3cf;border-bottom:1px solid var(--yellow);color:#6e5800;padding:0 .15em}
+pre{background:#1c1b18;color:#f2efe8;padding:12px;overflow:auto;font-size:12px}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--ink);background:#fff;margin:.9em 0}
+.card-inner img{margin:.7em 0}
+.part{scroll-margin-top:0}
+/* filter state */
+body.only-todo .card[data-todo="0"]{display:none}
+.card.hide{display:none}
+.chapter.hide,.part.hide{display:none}
+.empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
+body.searching .empty.show{display:block}
+/* mobile */
+.menu-btn{display:none;position:fixed;left:12px;bottom:12px;z-index:30;border:1px solid var(--ink);background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr}
+ aside{position:fixed;z-index:20;left:0;top:0;width:288px;transform:translateX(-100%);transition:transform .2s;box-shadow:6px 0 0 rgba(0,0,0,.08)}
+ body.nav-open aside{transform:none}
+ main{padding:0 20px 100px}
+ .part-head h1{font-size:32px}
+ .part-head h1 span{display:block;margin:6px 0 0;font-size:20px}
+ .menu-btn{display:block}
+ .card-head h3{font-size:14px}
+}
+"""
+
+JS = """
+const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+qa('.card-head').forEach(h=>h.addEventListener('click',()=>{
+  const c=h.parentElement; c.classList.toggle('open');
+  h.querySelector('.fold').textContent=c.classList.contains('open')?'−':'+';
+}));
+q('#allOpen').onclick=()=>{qa('.card').forEach(c=>{c.classList.add('open');c.querySelector('.fold').textContent='−'})};
+q('#allClose').onclick=()=>{qa('.card').forEach(c=>{c.classList.remove('open');c.querySelector('.fold').textContent='+'})};
+const search=q('#search');
+search.addEventListener('input',()=>{
+  const v=search.value.trim().toLowerCase();
+  document.body.classList.toggle('searching',!!v);
+  let hits=0;
+  qa('.card').forEach(c=>{
+    const ok=!v||c.textContent.toLowerCase().includes(v);
+    c.classList.toggle('hide',!ok); if(ok)hits++;
+  });
+  qa('.chapter').forEach(ch=>{
+    ch.classList.toggle('hide',!ch.querySelector('.card:not(.hide)'));
+  });
+  qa('.part').forEach(p=>{
+    p.classList.toggle('hide',!p.querySelector('.card:not(.hide)'));
+  });
+  q('#hit').textContent=v?hits+' 条匹配':'';
+  q('.empty').classList.toggle('show',v&&hits===0);
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});
+q('#onlyTodo').onclick=()=>{const b=document.body.classList.toggle('only-todo');q('#onlyTodo').classList.toggle('on',b)};
+q('.menu-btn').onclick=()=>document.body.classList.toggle('nav-open');
+qa('aside a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    qa('.toc-item.active,.toc-ch.active').forEach(x=>x.classList.remove('active'));
+    const link=qa('aside a').find(a=>a.getAttribute('href')==='#'+e.target.id);
+    if(link)link.classList.add('active');
+  }});
+},{rootMargin:'-15% 0px -75% 0px'});
+qa('.card,.chapter').forEach(el=>obs.observe(el));
+"""
+
+HTML = """<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北语生存指南 · BLCU Survival Guide</title>
+<style>__CSS__</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="brand">北语生存指南<small>BLCU SURVIVAL GUIDE</small></div>
+  <div class="stat">5 个部分 · __TOTAL__ 条 · 完成度 __PCT__%</div>
+  <div class="bar"><i></i></div>
+  <input class="search" id="search" placeholder="搜索（按 / 聚焦）">
+  <div class="stat" id="hit"></div>
+  <div class="filters">
+    <button id="allOpen">全部展开</button>
+    <button id="allClose">全部收起</button>
+    <button id="onlyTodo">只看待补</button>
+  </div>
+  __TOC__
+</aside>
+<main>
+  <div class="empty">没有匹配的条目，换个关键词试试。</div>
+  __MAIN__
+  <footer style="margin-top:70px;border-top:1px solid var(--ink);padding-top:18px;color:var(--muted);font-size:12px">
+    这是从仓库 Markdown 自动生成的预览页，内容以 <code>docs/*.md</code> 为准 · 非官方，政策以学校通知为准
+  </footer>
+</main>
+</div>
+<button class="menu-btn">目录</button>
+<script>__JS__</script>
+</body>
+</html>"""
+
+out = HTML.replace("__CSS__", CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
+          .replace("__MAIN__", "".join(main)).replace("__TOTAL__", str(total)) \
+          .replace("__PCT__", str(pct))
+
+os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)
+dest = os.path.join(ROOT, "preview", "index.html")
+io.open(dest, "w", encoding="utf-8", newline="\n").write(out)
+print("items=%d todo_items=%d pct=%d%% bytes=%d" % (total, todo_items, pct, len(out)))
