@@ -444,4 +444,6 @@ out = HTML.replace("__CSS__", CSS).replace("__JS__", JS).replace("__TOC__", "".j
 os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)
 dest = os.path.join(ROOT, "preview", "index.html")
 io.open(dest, "w", encoding="utf-8", newline="\n").write(out)
+# 同步一份到仓库根目录，GitHub Pages 从根路径打开就是阅读版
+io.open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(out)
 print("items=%d todo_items=%d pct=%d%% bytes=%d" % (total, todo_items, pct, len(out)))
