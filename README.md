@@ -5,6 +5,8 @@
 
 **状态**：🚧 持续补充 ｜ **最后更新**：2026-11 ｜ **结构**：5 个部分 · 5 个文件
 
+**在线阅读**：<https://daibademeizhi.github.io/BLCU-Guide/>（需仓库开启 GitHub Pages；仓库里的 `preview/index.html` 也可直接下载打开）
+
 ---
 
 ## 为什么写这个
