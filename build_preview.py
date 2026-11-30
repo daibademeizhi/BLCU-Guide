@@ -267,11 +267,9 @@ for d in docs:
             todo_n = len(TODO_RE.findall(it["html"]))
             badge = it["explicit"] or "—"
             ghost = "" if it["explicit"] else " ghost"
-            status = ('<span class="chip done">已写</span>' if todo_n == 0
-                      else '<span class="chip todo">待补 %d</span>' % todo_n)
             main.append('<article class="card open" id="%s" data-todo="%d">' % (iid, todo_n))
-            main.append('<div class="card-head"><span class="num%s">%s</span><h3>%s</h3>%s<span class="fold">−</span></div>'
-                        % (ghost, badge, inline(it["title"]), status))
+            main.append('<div class="card-head"><span class="num%s">%s</span><h3>%s</h3><span class="fold">−</span></div>'
+                        % (ghost, badge, inline(it["title"])))
             main.append('<div class="card-body"><div class="card-inner">%s</div></div>' % it["html"])
             main.append("</article>")
         main.append("</section>")
@@ -290,8 +288,6 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid va
 .brand{font-weight:900;font-size:19px;letter-spacing:-.02em;line-height:1.25}
 .brand small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:400;margin-top:6px}
 .stat{margin:18px 0 10px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.06em;color:var(--muted)}
-.bar{height:6px;border:1px solid var(--ink);background:#fff;margin-bottom:22px}
-.bar i{display:block;height:100%;background:var(--accent);width:__PCT__%}
 .search{width:100%;border:1px solid var(--ink);background:#fff;padding:8px 10px;font:inherit;font-size:13px;margin-bottom:8px;outline:none}
 .search:focus{box-shadow:3px 3px 0 var(--ink)}
 .filters{display:flex;gap:6px;margin-bottom:18px}
@@ -325,9 +321,6 @@ main{padding:0 54px 120px;min-width:0}
 .num.ghost{background:transparent;color:#a8a193;border:1px solid #d8d1c0}
 .card{scroll-margin-top:16px}
 .card-head h3{font-size:15px;margin:0;font-weight:700;flex:1;letter-spacing:-.01em}
-.chip{font-size:10px;padding:2px 7px;border:1px solid;white-space:nowrap}
-.chip.done{color:var(--green);border-color:var(--green)}
-.chip.todo{color:#8a6d00;border-color:var(--yellow);background:#fdf3cf}
 .fold{font-family:ui-monospace,monospace;color:var(--muted);width:14px;text-align:center}
 .card-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .2s ease}
 .card:not(.open) .card-body{grid-template-rows:0fr}
@@ -354,7 +347,6 @@ img{max-width:100%;height:auto;display:block;border:1px solid var(--ink);backgro
 .card-inner img{margin:.7em 0}
 .part{scroll-margin-top:0}
 /* filter state */
-body.only-todo .card[data-todo="0"]{display:none}
 .card.hide{display:none}
 .chapter.hide,.part.hide{display:none}
 .empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
@@ -400,7 +392,6 @@ search.addEventListener('input',()=>{
   q('.empty').classList.toggle('show',v&&hits===0);
 });
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});
-q('#onlyTodo').onclick=()=>{const b=document.body.classList.toggle('only-todo');q('#onlyTodo').classList.toggle('on',b)};
 q('.menu-btn').onclick=()=>document.body.classList.toggle('nav-open');
 qa('aside a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
 const obs=new IntersectionObserver(es=>{
@@ -425,14 +416,11 @@ HTML = """<!doctype html>
 <div class="wrap">
 <aside>
   <div class="brand">北语生存指南<small>BLCU SURVIVAL GUIDE</small></div>
-  <div class="stat">5 个部分 · __TOTAL__ 条 · 完成度 __PCT__%</div>
-  <div class="bar"><i></i></div>
   <input class="search" id="search" placeholder="搜索（按 / 聚焦）">
   <div class="stat" id="hit"></div>
   <div class="filters">
     <button id="allOpen">全部展开</button>
     <button id="allClose">全部收起</button>
-    <button id="onlyTodo">只看待补</button>
   </div>
   __TOC__
 </aside>
