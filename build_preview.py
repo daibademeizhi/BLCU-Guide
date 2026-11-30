@@ -363,6 +363,11 @@ body.searching .empty.show{display:block}
  .menu-btn{display:block}
  .card-head h3{font-size:14px}
 }
+/* 图片放大 */
+.doc img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.94);display:none;align-items:center;justify-content:center;padding:2vh 2vw;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:96vh;width:auto;height:auto;image-rendering:auto;box-shadow:0 0 60px rgba(0,0,0,.8)}
 """
 
 JS = """
@@ -402,6 +407,16 @@ const obs=new IntersectionObserver(es=>{
   }});
 },{rootMargin:'-15% 0px -75% 0px'});
 qa('.card,.chapter').forEach(el=>obs.observe(el));
+/* 点图放大 */
+const lb=q('#lb'), lbImg=lb.querySelector('img');
+document.addEventListener('click',e=>{
+  const img=e.target.closest('.doc img');
+  if(!img) return;
+  lbImg.src=img.src; lb.classList.add('on'); document.body.style.overflow='hidden';
+});
+const closeLb=()=>{lb.classList.remove('on'); lbImg.src=''; document.body.style.overflow=''};
+lb.addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
 """
 
 HTML = """<!doctype html>
@@ -433,6 +448,7 @@ HTML = """<!doctype html>
 </main>
 </div>
 <button class="menu-btn">目录</button>
+<div id="lb"><img alt="点击任意处关闭"></div>
 <script>__JS__</script>
 </body>
 </html>"""
