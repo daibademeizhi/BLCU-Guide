@@ -329,7 +329,7 @@ def main():
     tip = doc.add_paragraph()
     tip.alignment = WD_ALIGN_PARAGRAPH.CENTER
     tip.paragraph_format.space_before = Pt(16)
-    r = tip.add_run("黄色【待填】表示还没写；⚠️ 表示可能变化，以学校通知为准。")
+    r = tip.add_run("【待填】表示还没写；⚠️ 表示可能变化，以学校通知为准。")
     set_run_font(r, BODY_FONT, 9, color=(0x88, 0x88, 0x88))
 
     for path, title in FILES:
