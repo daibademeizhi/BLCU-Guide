@@ -9,6 +9,8 @@
 
 **在线阅读**：<https://daibademeizhi.github.io/BLCU-Guide/>（需仓库开启 GitHub Pages；仓库里的 `preview/index.html` 也可直接下载打开）
 
+⭐ 如果这份指南对你有用，欢迎到 [GitHub 仓库](https://github.com/daibademeizhi/BLCU-Guide) 点个 Star，顺手一个 star，就是继续更新的动力。
+
 ---
 
 ## 为什么写这个
