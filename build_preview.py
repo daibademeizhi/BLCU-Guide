@@ -258,8 +258,10 @@ for d in docs:
         main.append('<div class="part-pre">%s</div>' % d["pre_html"])
     for ci, ch in enumerate(d["chapters"]):
         cid = "p%s-c%d" % (d["code"], ci)
-        main.append('<section class="chapter" id="%s">' % cid)
-        main.append('<h2 class="chapter-title">%s</h2>' % inline(ch["title"]))
+        folded = any(k in ch["title"] for k in ("待核实", "待补充", "待调查"))
+        main.append('<section class="chapter%s" id="%s">' % (" folded" if folded else "", cid))
+        main.append('<h2 class="chapter-title">%s%s</h2>'
+                    % (inline(ch["title"]), '<span class="fold">+</span>' if folded else ""))
         if ch["intro_html"]:
             main.append('<div class="chapter-intro">%s</div>' % ch["intro_html"])
         for ii, it in enumerate(ch["items"]):
@@ -348,6 +350,16 @@ img{max-width:100%;height:auto;display:block;border:1px solid var(--ink);backgro
 .part{scroll-margin-top:0}
 /* filter state */
 .card.hide{display:none}
+.chapter.folded .chapter-intro,.chapter.folded .card{display:none}
+.chapter.folded.openfold .chapter-intro{display:block}
+.chapter.folded.openfold .card{display:block}
+.chapter.folded>.chapter-title{cursor:pointer;display:flex;align-items:center;gap:10px}
+.chapter.folded>.chapter-title::after{content:"（点击展开）";font-size:12px;font-weight:400;color:var(--muted)}
+.chapter.folded.openfold>.chapter-title::after{content:"（点击收起）"}
+.chapter.folded.openfold>.chapter-title .fold{transform:rotate(45deg)}
+.star-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px solid var(--ink);background:var(--yellow);padding:10px 14px;margin:0 0 22px;font-size:13px;font-weight:700}
+.star-banner a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.star-banner span{font-weight:400}
 .chapter.hide,.part.hide{display:none}
 .empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
 body.searching .empty.show{display:block}
@@ -376,7 +388,8 @@ qa('.card-head').forEach(h=>h.addEventListener('click',()=>{
   const c=h.parentElement; c.classList.toggle('open');
   h.querySelector('.fold').textContent=c.classList.contains('open')?'−':'+';
 }));
-q('#allOpen').onclick=()=>{qa('.card').forEach(c=>{c.classList.add('open');c.querySelector('.fold').textContent='−'})};
+q('#allOpen').onclick=()=>{qa('.card').forEach(c=>{c.classList.add('open');c.querySelector('.fold').textContent='−'});
+  qa('.chapter.folded').forEach(c=>{c.classList.add('openfold');const f=c.querySelector('.fold');if(f)f.textContent='−'})};
 q('#allClose').onclick=()=>{qa('.card').forEach(c=>{c.classList.remove('open');c.querySelector('.fold').textContent='+'})};
 const search=q('#search');
 search.addEventListener('input',()=>{
@@ -407,6 +420,11 @@ const obs=new IntersectionObserver(es=>{
   }});
 },{rootMargin:'-15% 0px -75% 0px'});
 qa('.card,.chapter').forEach(el=>obs.observe(el));
+/* 待核实章节默认收起 */
+qa('.chapter.folded .chapter-title').forEach(h=>h.addEventListener('click',()=>{
+  h.parentElement.classList.toggle('openfold');
+  const f=h.querySelector('.fold'); if(f) f.textContent=h.parentElement.classList.contains('openfold')?'−':'+';
+}));
 /* 点图放大 */
 const lb=q('#lb'), lbImg=lb.querySelector('img');
 document.addEventListener('click',e=>{
@@ -440,6 +458,7 @@ HTML = """<!doctype html>
   __TOC__
 </aside>
 <main>
+  <div class="star-banner">如果这份指南对你有用，欢迎去 GitHub 点个 <a href="https://github.com/daibademeizhi/BLCU-Guide" target="_blank" rel="noopener">Star ★</a><span>顺手一个 star，是继续更新的动力。</span></div>
   <div class="empty">没有匹配的条目，换个关键词试试。</div>
   __MAIN__
   <footer style="margin-top:70px;border-top:1px solid var(--ink);padding-top:18px;color:var(--muted);font-size:12px">
