@@ -11,6 +11,26 @@ DOCS = [
     ("05", "资源与入口", "只列总入口，不堆一长串子页面。"),
 ]
 
+HOME = """<section class="home">
+<div class="home-kicker">非官方 · 过来人的笔记</div>
+<h1>北语生存指南<span>BLCU SURVIVAL GUIDE</span></h1>
+<p class="home-lead">写给刚拿到录取通知书的你，也写给已经在这里、但有些事还没搞明白的你。</p>
+<div class="home-cols">
+<div>
+<h2>一起把它写下去</h2>
+<p>这本指南不是我一个人写完的，也不该由一个人写完。</p>
+<p>它现在能看，是因为有同学愿意把自己踩过的坑写下来：学 2 的限电、澡堂的时间、医保怎么报、选课表怎么填。这些事对他们来说只是顺手，对刚来的人却是实打实的麻烦。我刚入学的时候，也是在一个个群聊里问出来的——问完就沉底，下一届再问一遍。</p>
+<p>如果你也在这里生活过，哪怕只有一句话——哪个窗口好吃、哪条路近、哪个老师值得选、哪个坑别再踩——都欢迎写进来。不用写得漂亮，写清楚就行；说错了也没关系，指出来我们一起改。一个人的经验总归有限，但很多人的经验凑在一起，后来的人就能少走一点弯路。</p>
+</div>
+<div>
+<h2>谢谢</h2>
+<p>谢谢 <strong>24 日一的荆同学、裘同学</strong>。学 2 宿舍、澡堂、医保、学院路共同体的很多细节，都是他们补充和核对的。</p>
+<p>也谢谢那位把《北语选课互助文档》填得那么细的陌生人——虽然不知道你是谁，但这份表帮了很多后来的人。</p>
+<p class="home-contact">想补充或纠错：<a href="mailto:2071928732@qq.com">2071928732@qq.com</a> ｜ QQ 207198732<br>或者直接在 <a href="https://github.com/daibademeizhi/BLCU-Guide">GitHub</a> 提 Issue / PR。</p>
+</div>
+</div>
+</section>"""
+
 TODO_RE = re.compile(r"【待填[：:][^】]*】|【待填】")
 
 
@@ -234,7 +254,7 @@ total = sum(len(ch["items"]) for d in docs for ch in d["chapters"])
 todo_items = sum(1 for d in docs for ch in d["chapters"] for it in ch["items"] if TODO_RE.search(it["html"]))
 pct = round((total - todo_items) / total * 100) if total else 0
 
-toc, main = [], []
+toc, main = [], [HOME]
 for d in docs:
     dnum = {"01": "一", "02": "二", "03": "三", "04": "四", "05": "五"}[d["code"]]
     toc.append('<div class="toc-part"><a class="toc-part-link" href="#p%s"><span>%s</span>%s</a>' % (d["code"], dnum, d["cn"]))
@@ -285,6 +305,18 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"HarmonyOS Sa
 a{color:inherit;text-decoration:none}
 code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.86em;background:#e9e4d8;padding:.1em .35em;border:1px solid #d8d1c0}
 .wrap{display:grid;grid-template-columns:288px minmax(0,1fr);max-width:1440px;margin:0 auto}
+/* home */
+.home{border:1px solid var(--ink);background:var(--card);padding:34px 34px 30px;margin:0 0 34px}
+.home-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;color:var(--accent);margin:0 0 10px}
+.home h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.home h1 span{display:block;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:8px}
+.home-lead{margin:0 0 26px;color:#3f3a31;font-size:15px}
+.home-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;border-top:1px solid #d8d1c0;padding-top:22px}
+.home h2{font-size:15px;margin:0 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
+.home p{margin:0 0 10px;font-size:13.5px;color:#3f3a31}
+.home-contact{font-size:12.5px;color:var(--muted)}
+.home a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:820px){.home{padding:22px}.home-cols{grid-template-columns:1fr;gap:20px}.home h1{font-size:26px}}
 /* sidebar */
 aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--ink);padding:26px 22px 60px;background:var(--paper)}
 .brand{font-weight:900;font-size:19px;letter-spacing:-.02em;line-height:1.25}
