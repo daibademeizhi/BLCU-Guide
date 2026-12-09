@@ -31,6 +31,15 @@ HOME = """<section class="home">
 </div>
 </section>"""
 
+# 意见箱后端：填 Formspree / Web3Forms 的 action 地址即可；留空则退化为「打开邮件客户端」。
+SUGGEST_ENDPOINT = ""
+
+def _logo():
+    p = os.path.join(ROOT, "assets", "logo.png")
+    if not os.path.isfile(p):
+        return ""
+    return base64.b64encode(io.open(p, "rb").read()).decode("ascii")
+
 TODO_RE = re.compile(r"【待填[：:][^】]*】|【待填】")
 
 
@@ -317,6 +326,23 @@ code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.86e
 .home-contact{font-size:12.5px;color:var(--muted)}
 .home a{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:820px){.home{padding:22px}.home-cols{grid-template-columns:1fr;gap:20px}.home h1{font-size:26px}}
+.brand .logo{display:block;width:150px;height:auto;margin:0 0 10px}
+.brand-name{display:block;font-weight:900;font-size:19px;letter-spacing:-.02em;line-height:1.25}
+/* suggest */
+.suggest{margin:46px 0 0;border:1px solid var(--ink);background:var(--card);padding:26px 26px 22px}
+.suggest h2{font-size:18px;margin:0 0 6px}
+.suggest .sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.sug-row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sug-row select,.sug-row input{border:1px solid var(--ink);background:#fff;font:inherit;font-size:13px;padding:7px 9px;outline:none}
+.sug-row select{width:150px}.sug-row input{flex:1;min-width:180px}
+.suggest textarea{width:100%;min-height:110px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:13.5px;padding:10px 12px;resize:vertical;outline:none}
+.sug-row select:focus,.sug-row input:focus,.suggest textarea:focus{box-shadow:3px 3px 0 var(--ink)}
+.sug-foot{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.sug-foot button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-size:13px;padding:8px 20px;cursor:pointer}
+.sug-foot button:disabled{opacity:.55;cursor:default}
+.sug-foot button:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+#sug-msg{font-size:12.5px;color:var(--muted)}
+.sug-note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.6}
 /* sidebar */
 aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--ink);padding:26px 22px 60px;background:var(--paper)}
 .brand{font-weight:900;font-size:19px;letter-spacing:-.02em;line-height:1.25}
@@ -467,7 +493,48 @@ document.addEventListener('click',e=>{
 const closeLb=()=>{lb.classList.remove('on'); lbImg.src=''; document.body.style.overflow=''};
 lb.addEventListener('click',closeLb);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+/* 意见箱 */
+const sf=q('#sf');
+if(sf){
+  sf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const text=q('#sug-text').value.trim();
+    const type=q('#sug-type').value;
+    const contact=q('#sug-contact').value.trim();
+    const msg=q('#sug-msg'); const btn=sf.querySelector('button');
+    if(!text){msg.textContent='先写点什么吧。';return;}
+    const endpoint="__SUGGEST_ENDPOINT__";
+    if(!endpoint){
+      const body=encodeURIComponent('类型：'+type+'\n联系方式：'+(contact||'（未填）')+'\n页面：'+location.href+'\n\n'+text);
+      location.href='mailto:2071928732@qq.com?subject='+encodeURIComponent('北语生存指南·意见箱')+'&body='+body;
+      msg.textContent='已打开邮件客户端，点发送即可。';
+      return;
+    }
+    btn.disabled=true;msg.textContent='发送中…';
+    try{
+      const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({type,contact,text,page:location.href,time:new Date().toISOString()})});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      sf.reset();msg.textContent='收到了，谢谢。';
+    }catch(err){msg.textContent='没发出去，可以发邮件到 2071928732@qq.com。';}
+    btn.disabled=false;
+  });
+}
 """
+
+SUGGEST_HTML = """<section class="suggest" id="suggest">
+<h2>意见箱</h2>
+<p class="sub">匿名的，不用登录。哪里写错了、过时了，或者你想加什么，都可以直接写在这里。</p>
+<form id="sf">
+<div class="sug-row">
+<select id="sug-type"><option>我想补充内容</option><option>这里写错了</option><option>信息过时了</option><option>其他建议</option></select>
+<input id="sug-contact" placeholder="联系方式（可不填，方便我回你）">
+</div>
+<textarea id="sug-text" placeholder="想说的话…"></textarea>
+<div class="sug-foot"><button type="submit">匿名发送</button><span id="sug-msg"></span></div>
+</form>
+<p class="sug-note">会直接进后台，也会同步一份到作者邮箱；不会公开你的任何信息。</p>
+</section>"""
 
 HTML = """<!doctype html>
 <html lang="zh-CN">
@@ -480,7 +547,7 @@ HTML = """<!doctype html>
 <body>
 <div class="wrap">
 <aside>
-  <div class="brand">北语生存指南<small>BLCU SURVIVAL GUIDE</small></div>
+  <div class="brand"><img class="logo" src="__LOGO__" alt="BLCU Guide"><span class="brand-name">北语生存指南</span><small>BLCU SURVIVAL GUIDE</small></div>
   <input class="search" id="search" placeholder="搜索（按 / 聚焦）">
   <div class="stat" id="hit"></div>
   <div class="filters">
@@ -493,6 +560,7 @@ HTML = """<!doctype html>
   <div class="star-banner">如果这份指南对你有用，欢迎去 GitHub 点个 <a href="https://github.com/daibademeizhi/BLCU-Guide" target="_blank" rel="noopener">Star ★</a><span>顺手一个 star，是继续更新的动力。</span></div>
   <div class="empty">没有匹配的条目，换个关键词试试。</div>
   __MAIN__
+  __SUGGEST__
   <footer style="margin-top:70px;border-top:1px solid var(--ink);padding-top:18px;color:var(--muted);font-size:12px">
     这是从仓库 Markdown 自动生成的预览页，内容以 <code>docs/*.md</code> 为准 · 非官方，政策以学校通知为准
   </footer>
@@ -505,7 +573,7 @@ HTML = """<!doctype html>
 </html>"""
 
 out = HTML.replace("__CSS__", CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
-          .replace("__MAIN__", "".join(main)).replace("__TOTAL__", str(total)) \
+          .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__TOTAL__", str(total)) \
           .replace("__PCT__", str(pct))
 
 os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)
