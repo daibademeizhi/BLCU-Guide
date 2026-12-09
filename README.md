@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="BLCU Guide" width="300"></p>
+
 # 北语生存指南
 
 > 北京语言大学（BLCU）非官方生活手册。
