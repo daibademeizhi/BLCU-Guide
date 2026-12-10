@@ -33,7 +33,7 @@ HOME = """<section class="home">
 
 # 意见箱后端：Web3Forms（https://web3forms.com）。把邮箱拿到的 Access Key 填进 WEB3FORMS_KEY 即可；
 # 留空则退化为「打开邮件客户端」。
-WEB3FORMS_KEY = ""
+WEB3FORMS_KEY = "f6cca816-9bb3-4902-81aa-a3fe6ef13676"
 SUGGEST_ENDPOINT = "https://api.web3forms.com/submit"
 
 def _logo():
