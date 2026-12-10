@@ -31,8 +31,10 @@ HOME = """<section class="home">
 </div>
 </section>"""
 
-# 意见箱后端：填 Formspree / Web3Forms 的 action 地址即可；留空则退化为「打开邮件客户端」。
-SUGGEST_ENDPOINT = ""
+# 意见箱后端：Web3Forms（https://web3forms.com）。把邮箱拿到的 Access Key 填进 WEB3FORMS_KEY 即可；
+# 留空则退化为「打开邮件客户端」。
+WEB3FORMS_KEY = ""
+SUGGEST_ENDPOINT = "https://api.web3forms.com/submit"
 
 def _logo():
     p = os.path.join(ROOT, "assets", "logo.png")
@@ -504,7 +506,8 @@ if(sf){
     const msg=q('#sug-msg'); const btn=sf.querySelector('button');
     if(!text){msg.textContent='先写点什么吧。';return;}
     const endpoint="__SUGGEST_ENDPOINT__";
-    if(!endpoint){
+    const key="__WEB3FORMS_KEY__";
+    if(!key){
       const body=encodeURIComponent('类型：'+type+'\n联系方式：'+(contact||'（未填）')+'\n页面：'+location.href+'\n\n'+text);
       location.href='mailto:2071928732@qq.com?subject='+encodeURIComponent('北语生存指南·意见箱')+'&body='+body;
       msg.textContent='已打开邮件客户端，点发送即可。';
@@ -513,7 +516,8 @@ if(sf){
     btn.disabled=true;msg.textContent='发送中…';
     try{
       const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({type,contact,text,page:location.href,time:new Date().toISOString()})});
+        body:JSON.stringify({access_key:key,subject:"北语生存指南·意见箱",from_name:"BLCU Guide 意见箱",
+          type,contact:contact||"（未填）",message:text,page:location.href,time:new Date().toISOString(),botcheck:false})});
       if(!r.ok) throw new Error('HTTP '+r.status);
       sf.reset();msg.textContent='收到了，谢谢。';
     }catch(err){msg.textContent='没发出去，可以发邮件到 2071928732@qq.com。';}
@@ -573,7 +577,7 @@ HTML = """<!doctype html>
 </html>"""
 
 out = HTML.replace("__CSS__", CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
-          .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__TOTAL__", str(total)) \
+          .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__WEB3FORMS_KEY__", WEB3FORMS_KEY).replace("__TOTAL__", str(total)) \
           .replace("__PCT__", str(pct))
 
 os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)

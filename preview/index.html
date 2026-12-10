@@ -255,8 +255,9 @@ if(sf){
     const contact=q('#sug-contact').value.trim();
     const msg=q('#sug-msg'); const btn=sf.querySelector('button');
     if(!text){msg.textContent='先写点什么吧。';return;}
-    const endpoint="";
-    if(!endpoint){
+    const endpoint="https://api.web3forms.com/submit";
+    const key="";
+    if(!key){
       const body=encodeURIComponent('类型：'+type+'
 联系方式：'+(contact||'（未填）')+'
 页面：'+location.href+'
@@ -269,7 +270,8 @@ if(sf){
     btn.disabled=true;msg.textContent='发送中…';
     try{
       const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({type,contact,text,page:location.href,time:new Date().toISOString()})});
+        body:JSON.stringify({access_key:key,subject:"北语生存指南·意见箱",from_name:"BLCU Guide 意见箱",
+          type,contact:contact||"（未填）",message:text,page:location.href,time:new Date().toISOString(),botcheck:false})});
       if(!r.ok) throw new Error('HTTP '+r.status);
       sf.reset();msg.textContent='收到了，谢谢。';
     }catch(err){msg.textContent='没发出去，可以发邮件到 2071928732@qq.com。';}
