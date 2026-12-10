@@ -508,7 +508,7 @@ if(sf){
     const endpoint="__SUGGEST_ENDPOINT__";
     const key="__WEB3FORMS_KEY__";
     if(!key){
-      const body=encodeURIComponent('类型：'+type+'\n联系方式：'+(contact||'（未填）')+'\n页面：'+location.href+'\n\n'+text);
+      const body=encodeURIComponent('类型：'+type+'\\n联系方式：'+(contact||'（未填）')+'\\n页面：'+location.href+'\\n\\n'+text);
       location.href='mailto:2071928732@qq.com?subject='+encodeURIComponent('北语生存指南·意见箱')+'&body='+body;
       msg.textContent='已打开邮件客户端，点发送即可。';
       return;

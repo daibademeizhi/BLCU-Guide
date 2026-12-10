@@ -258,11 +258,7 @@ if(sf){
     const endpoint="https://api.web3forms.com/submit";
     const key="f6cca816-9bb3-4902-81aa-a3fe6ef13676";
     if(!key){
-      const body=encodeURIComponent('类型：'+type+'
-联系方式：'+(contact||'（未填）')+'
-页面：'+location.href+'
-
-'+text);
+      const body=encodeURIComponent('类型：'+type+'\n联系方式：'+(contact||'（未填）')+'\n页面：'+location.href+'\n\n'+text);
       location.href='mailto:2071928732@qq.com?subject='+encodeURIComponent('北语生存指南·意见箱')+'&body='+body;
       msg.textContent='已打开邮件客户端，点发送即可。';
       return;
