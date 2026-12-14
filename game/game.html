@@ -1,0 +1,59 @@
+<section class="game" id="game" aria-labelledby="game-title">
+  <div class="game-head">
+    <div class="game-kicker">MINI GAME / 国旗猜猜看</div>
+    <h2 id="game-title">国旗猜猜看</h2>
+    <p class="game-lead">看国旗，选出对应的国家。四个选项都来自同一地区或知名度相近的国家，都是真实国家；越难的分组越冷门。</p>
+  </div>
+
+  <div class="fg-screen" id="fg-start">
+    <div class="fg-modes">
+      <button type="button" class="fg-mode" data-mode="timed">
+        <span class="fg-mode-top"><span class="fg-mode-name">限时模式</span><span class="fg-mode-tag">60 秒</span></span>
+        <span class="fg-mode-desc">60 秒内答对越多越好。由易到难：前 20 秒简单，20–40 秒中等，40–50 秒困难，最后 10 秒最难。</span>
+      </button>
+      <button type="button" class="fg-mode" data-mode="quiz">
+        <span class="fg-mode-top"><span class="fg-mode-name">八题挑战</span><span class="fg-mode-tag">8 题</span></span>
+        <span class="fg-mode-desc">不赶时间，由易到难：第 1–3 题简单，第 4–5 题中等，第 6–7 题困难，第 8 题最难。</span>
+      </button>
+    </div>
+    <p class="fg-bests" id="fg-bests"></p>
+  </div>
+
+  <div class="fg-screen" id="fg-play" hidden>
+    <div class="fg-hud">
+      <span class="fg-hud-mode" id="fg-mode-label">限时模式</span>
+      <span class="fg-hud-diff" id="fg-diff">难度 · 简单</span>
+      <span class="fg-hud-score">答对 <strong id="fg-score">0</strong> 题</span>
+    </div>
+    <div class="fg-timer" id="fg-timer-wrap">
+      <div class="fg-timer-row"><span>剩余时间</span><strong id="fg-time">60.0s</strong></div>
+      <div class="fg-timebar"><i id="fg-timebar"></i></div>
+    </div>
+    <div class="fg-progress" id="fg-progress-wrap" hidden>
+      <div class="fg-progress-row">第 <strong id="fg-qnum">1</strong> / 8 题</div>
+      <div class="fg-dots" id="fg-dots"></div>
+    </div>
+    <div class="fg-stage">
+      <div class="fg-flagwrap"><img id="fg-flag" alt="国旗" draggable="false"></div>
+      <p class="fg-question">这是哪个国家的国旗？</p>
+    </div>
+    <div class="fg-options" id="fg-options"></div>
+    <p class="fg-feedback" id="fg-feedback" aria-live="polite"></p>
+    <div class="fg-playfoot"><button type="button" class="fg-linkbtn" id="fg-quit">结束本局</button></div>
+  </div>
+
+  <div class="fg-screen" id="fg-result" hidden>
+    <div class="fg-result-kicker" id="fg-result-kicker">本局结束</div>
+    <div class="fg-result-main">
+      <strong id="fg-result-score">0</strong>
+      <span id="fg-result-unit">题答对</span>
+    </div>
+    <p class="fg-result-sub" id="fg-result-sub"></p>
+    <p class="fg-result-best" id="fg-result-best"></p>
+    <div class="fg-review" id="fg-review"></div>
+    <div class="fg-actions">
+      <button type="button" class="fg-btn fg-btn-primary" id="fg-again">再来一局</button>
+      <button type="button" class="fg-btn" id="fg-back">换个模式</button>
+    </div>
+  </div>
+</section>

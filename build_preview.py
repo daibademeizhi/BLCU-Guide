@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """把 docs/*.md 编译成单文件预览页 preview/index.html（零依赖，可直接双击打开）。"""
-import io, os, re, html, base64
+import io, os, re, html, base64, json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOCS = [
@@ -15,6 +15,7 @@ HOME = """<section class="home">
 <div class="home-kicker">非官方 · 过来人的笔记</div>
 <h1>北语生存指南<span>BLCU SURVIVAL GUIDE</span></h1>
 <p class="home-lead">写给刚拿到录取通知书的你，也写给已经在这里、但有些事还没搞明白的你。</p>
+<p class="home-game"><a href="#game">🎮 小游戏：国旗猜猜看 →</a></p>
 <div class="home-cols">
 <div>
 <h2>一起把它写下去</h2>
@@ -41,6 +42,72 @@ def _logo():
     if not os.path.isfile(p):
         return ""
     return base64.b64encode(io.open(p, "rb").read()).decode("ascii")
+
+# 小游戏素材：game/ 下的页面片段、样式、脚本，以及 assets/flags/ 里的国旗 SVG。
+GAME_DIR = os.path.join(ROOT, "game")
+FLAG_DIR = os.path.join(ROOT, "assets", "flags")
+GAME_COLOR_RE = re.compile(
+    r"(?:fill|stop-color)\s*[:=]\s*[\"']?\s*(#[0-9a-fA-F]{3,8}|rgb\([^)]*\))",
+    re.IGNORECASE)
+
+
+def _read_game(name):
+    p = os.path.join(GAME_DIR, name)
+    return io.open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+
+
+def _flag_palette(raw):
+    """粗略提取旗帜用色，供出题时挑选颜色相近的干扰项。"""
+    counts = {}
+    for m in GAME_COLOR_RE.finditer(raw.decode("utf-8", "ignore")):
+        c = m.group(1).strip().lower()
+        if c.startswith("#"):
+            h = c[1:]
+            if len(h) == 3:
+                h = "".join(ch * 2 for ch in h)
+            c = "#" + h[:6]
+        counts[c] = counts.get(c, 0) + 1
+    return [k for k, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:8]]
+
+
+FLAG_SVG_TAG_RE = re.compile(rb"<svg\b[^>]*>")
+
+
+def _ensure_flag_viewbox(raw):
+    """某些 flagcdn SVG 没有 viewBox，<img> 缩放时会被裁切；按 width/height 补上，保证内嵌后能正常缩放。"""
+    m = FLAG_SVG_TAG_RE.search(raw)
+    if not m:
+        return raw
+    tag = m.group(0)
+    if re.search(rb"\bviewBox\s*=", tag):
+        return raw
+    w = re.search(rb'\bwidth\s*=\s*"([0-9.]+)(?:px)?"', tag)
+    h = re.search(rb'\bheight\s*=\s*"([0-9.]+)(?:px)?"', tag)
+    if not w or not h:
+        return raw
+    fixed = tag[:-1] + b' viewBox="0 0 ' + w.group(1) + b' ' + h.group(1) + b'">'
+    return raw[:m.start()] + fixed + raw[m.end():]
+
+
+def _game_data():
+    cpath = os.path.join(GAME_DIR, "countries.json")
+    if not os.path.isfile(cpath):
+        return {"countries": [], "flags": {}}
+    countries = json.load(io.open(cpath, encoding="utf-8"))
+    flags = {}
+    for c in countries:
+        fp = os.path.join(FLAG_DIR, c["code"] + ".svg")
+        if not os.path.isfile(fp):
+            raise SystemExit("缺少国旗素材 %s，请先运行 python game/fetch_flags.py" % fp)
+        raw = _ensure_flag_viewbox(io.open(fp, "rb").read())
+        flags[c["code"]] = "data:image/svg+xml;base64," + base64.b64encode(raw).decode("ascii")
+        c["p"] = _flag_palette(raw)
+    return {"countries": countries, "flags": flags}
+
+
+GAME_HTML = _read_game("game.html")
+GAME_CSS = _read_game("game.css")
+GAME_JS = _read_game("game.js")
 
 TODO_RE = re.compile(r"【待填[：:][^】]*】|【待填】")
 
@@ -265,7 +332,7 @@ total = sum(len(ch["items"]) for d in docs for ch in d["chapters"])
 todo_items = sum(1 for d in docs for ch in d["chapters"] for it in ch["items"] if TODO_RE.search(it["html"]))
 pct = round((total - todo_items) / total * 100) if total else 0
 
-toc, main = [], [HOME]
+toc, main = [], [HOME, GAME_HTML]
 for d in docs:
     dnum = {"01": "一", "02": "二", "03": "三", "04": "四", "05": "五"}[d["code"]]
     toc.append('<div class="toc-part"><a class="toc-part-link" href="#p%s"><span>%s</span>%s</a>' % (d["code"], dnum, d["cn"]))
@@ -552,6 +619,7 @@ HTML = """<!doctype html>
 <div class="wrap">
 <aside>
   <div class="brand"><img class="logo" src="__LOGO__" alt="BLCU Guide"><span class="brand-name">北语生存指南</span><small>BLCU SURVIVAL GUIDE</small></div>
+  <a class="game-entry" href="#game"><span>🎮</span>国旗猜猜看<em>小游戏</em></a>
   <input class="search" id="search" placeholder="搜索（按 / 聚焦）">
   <div class="stat" id="hit"></div>
   <div class="filters">
@@ -572,13 +640,16 @@ HTML = """<!doctype html>
 </div>
 <button class="menu-btn">目录</button>
 <div id="lb"><img alt="点击任意处关闭"></div>
+<script>window.FG_DATA=__GAME_DATA__;</script>
+<script>__GAME_JS__</script>
 <script>__JS__</script>
 </body>
 </html>"""
 
-out = HTML.replace("__CSS__", CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
+GAME_DATA = json.dumps(_game_data(), ensure_ascii=False, separators=(",", ":"))
+out = HTML.replace("__CSS__", CSS + "\n" + GAME_CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
           .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__WEB3FORMS_KEY__", WEB3FORMS_KEY).replace("__TOTAL__", str(total)) \
-          .replace("__PCT__", str(pct))
+          .replace("__PCT__", str(pct)).replace("__GAME_JS__", GAME_JS).replace("__GAME_DATA__", GAME_DATA)
 
 os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)
 dest = os.path.join(ROOT, "preview", "index.html")

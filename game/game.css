@@ -1,0 +1,105 @@
+/* ===== 小游戏：国旗猜猜看 ===== */
+.game{border:1px solid var(--ink);background:var(--card);padding:28px 30px 26px;margin:0 0 34px;scroll-margin-top:16px}
+.game [hidden]{display:none!important}
+.game-head{margin-bottom:20px}
+.game-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;color:var(--accent);margin-bottom:8px}
+.game h2{font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;font-weight:900}
+.game-lead{margin:0;font-size:13.5px;color:#4a463d;max-width:700px}
+.fg-screen{animation:fgIn .18s ease}
+@keyframes fgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* 模式选择 */
+.fg-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg-mode{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--ink);background:#fff;padding:16px 16px 14px;cursor:pointer;font:inherit;color:var(--ink);transition:box-shadow .15s,background .15s}
+.fg-mode:hover{background:#fff7ee;box-shadow:4px 4px 0 var(--ink)}
+.fg-mode:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.fg-mode:focus-visible,.fg-btn:focus-visible,.fg-opt:focus-visible,.fg-linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fg-mode-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fg-mode-name{font-size:17px;font-weight:900}
+.fg-mode-tag{font-family:ui-monospace,monospace;font-size:11px;background:var(--ink);color:var(--paper);padding:2px 7px;white-space:nowrap}
+.fg-mode-desc{font-size:12px;line-height:1.65;color:var(--muted)}
+.fg-bests{margin:14px 0 0;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+/* 顶栏 */
+.fg-hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fg-hud-mode{font-size:12px;font-weight:800;border:1px solid var(--ink);padding:2px 8px;background:var(--paper)}
+.fg-hud-score{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.fg-hud-score strong{font-size:17px;color:var(--ink)}
+.fg-hud-diff{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;padding:3px 9px;border:1px solid var(--ink);background:#fbf1c8;color:#6e5800;white-space:nowrap}
+.fg-hud-diff.fg-t1{background:#dcefe2;border-color:var(--green);color:var(--green)}
+.fg-hud-diff.fg-t2{background:#fbf1c8;border-color:#a98b2c;color:#6e5800}
+.fg-hud-diff.fg-t3{background:#ffe0d4;border-color:var(--accent);color:#a33210}
+.fg-hud-diff.fg-t4{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* 计时 / 进度 */
+.fg-timer{margin:2px 0 16px}
+.fg-timer-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:5px;font-family:ui-monospace,monospace}
+.fg-timer-row strong{font-size:15px;color:var(--ink)}
+.fg-timebar{height:10px;border:1px solid var(--ink);background:#fff;padding:1px}
+.fg-timebar i{display:block;height:100%;width:100%;background:var(--accent);transition:width .1s linear,background .2s}
+.fg-timer.low .fg-timebar i{background:#c02a0a}
+.fg-timer.low .fg-timer-row strong{color:var(--accent)}
+.fg-progress{margin:2px 0 16px}
+.fg-progress-row{font-size:12px;color:var(--muted);margin-bottom:6px;font-family:ui-monospace,monospace}
+.fg-progress-row strong{color:var(--ink);font-size:14px}
+.fg-dots{display:flex;gap:5px}
+.fg-dot{height:7px;flex:1;border:1px solid var(--ink);background:#fff}
+.fg-dot.is-current{background:var(--yellow)}
+.fg-dot.is-ok{background:var(--green);border-color:var(--green)}
+.fg-dot.is-bad{background:var(--accent);border-color:var(--accent)}
+/* 国旗与选项 */
+.fg-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fg-flagwrap{width:100%;min-height:198px;display:flex;align-items:center;justify-content:center;background:#e7e1d3;border:1px solid var(--ink);padding:16px}
+.fg-flagwrap img{display:block;max-width:min(320px,100%);max-height:170px;width:auto;height:auto;border:1px solid var(--ink);background:#fff;margin:0;box-shadow:5px 5px 0 rgba(20,20,20,.85);object-fit:contain}
+.fg-question{margin:0;font-size:14px;font-weight:800}
+.fg-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.fg-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--ink);background:#fff;padding:10px 12px;cursor:pointer;font:inherit;font-size:14px;text-align:left;color:var(--ink);transition:box-shadow .12s,background .12s;min-height:46px}
+.fg-opt:hover:not(:disabled){background:#fff7ee;box-shadow:3px 3px 0 var(--ink)}
+.fg-opt:disabled{cursor:default}
+.fg-key{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--ink);background:var(--paper)}
+.fg-name{flex:1;line-height:1.35}
+.fg-opt.is-correct{background:#dcefe2;border-color:var(--green);box-shadow:3px 3px 0 var(--green)}
+.fg-opt.is-correct .fg-key{background:var(--green);border-color:var(--green);color:#fff}
+.fg-opt.is-wrong{background:#ffe0d4;border-color:var(--accent);box-shadow:3px 3px 0 var(--accent)}
+.fg-opt.is-wrong .fg-key{background:var(--accent);border-color:var(--accent);color:#fff}
+.fg-feedback{min-height:24px;margin:12px 0 0;font-size:13.5px;font-weight:700}
+.fg-feedback.ok{color:var(--green)}
+.fg-feedback.bad{color:#a33210}
+.fg-feedback strong{text-decoration:underline;text-underline-offset:2px}
+.fg-playfoot{display:flex;justify-content:flex-end;margin-top:6px}
+.fg-linkbtn{border:0;background:none;padding:2px 0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fg-linkbtn:hover{color:var(--accent)}
+/* 结算 */
+.fg-result-kicker{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:4px}
+.fg-result-main{display:flex;align-items:baseline;gap:8px}
+.fg-result-main strong{font-size:56px;line-height:1;font-weight:900;letter-spacing:-.04em}
+.fg-result-main span{font-size:14px;color:var(--muted);font-weight:700}
+.fg-result-sub{margin:8px 0 2px;font-size:13px;color:#4a463d}
+.fg-result-best{margin:0 0 16px;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+.fg-result-best.is-new{color:var(--accent);font-weight:700}
+.fg-review{border-top:1px dashed #c9c2b2;padding-top:12px;margin:4px 0 18px}
+.fg-review-title{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.fg-review-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #ece6d8}
+.fg-review-row img{display:block;width:40px;height:27px;object-fit:contain;border:1px solid var(--ink);background:#fff;margin:0;flex:0 0 40px}
+.fg-review-row strong{display:block;font-size:13px;line-height:1.3}
+.fg-review-row span{display:block;font-size:11.5px;color:var(--muted)}
+.fg-review-more{font-size:11.5px;color:var(--muted);padding-top:6px}
+.fg-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fg-btn{border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:9px 22px;cursor:pointer;transition:background .12s,box-shadow .12s,color .12s}
+.fg-btn:hover{box-shadow:3px 3px 0 var(--ink)}
+.fg-btn-primary{background:var(--ink);color:var(--paper)}
+.fg-btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* 首页 / 侧栏入口 */
+.home-game{margin:0 0 22px}
+.home-game a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--yellow);padding:7px 14px;font-size:13px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.home-game a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.game-entry{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--yellow);padding:8px 10px;margin:16px 0 14px;font-size:13px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.game-entry:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.game-entry em{font-style:normal;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.12em;margin-left:auto;border:1px solid currentColor;padding:1px 5px;font-weight:400}
+@media (max-width:640px){
+  .game{padding:20px 16px 18px}
+  .game h2{font-size:22px}
+  .fg-modes{grid-template-columns:1fr}
+  .fg-mode{padding:13px}
+  .fg-options{grid-template-columns:1fr}
+  .fg-flagwrap{min-height:160px;padding:12px}
+  .fg-flagwrap img{max-height:140px}
+  .fg-result-main strong{font-size:46px}
+}
