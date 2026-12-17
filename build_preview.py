@@ -557,6 +557,25 @@ def build_doc(code, cn, lead):
     return doc
 
 
+# 每次生成时，把 README、05 时效提醒里的日期自动改成今天
+TODAY = datetime.now().strftime("%Y-%m-%d")
+
+
+def _stamp(path, pat, fmt):
+    if not os.path.exists(path):
+        return
+    s = io.open(path, encoding="utf-8").read()
+    s2, n = re.subn(pat, fmt, s)
+    if n and s2 != s:
+        io.open(path, "w", encoding="utf-8", newline="\n").write(s2)
+
+
+_stamp(os.path.join(ROOT, "README.md"), r"(\*\*最后更新\*\*：)\d{4}-\d{2}(?:-\d{2})?",
+       lambda m: m.group(1) + TODAY)
+_stamp(os.path.join(ROOT, "docs", "05-资源与入口.md"),
+       r"(这份列表最后核对时间：\*\*)\d{4}-\d{2}(?:-\d{2})?(\*\*)",
+       lambda m: m.group(1) + TODAY + m.group(2))
+
 docs = [build_doc(c, n, l) for c, n, l in DOCS]
 
 total = sum(len(ch["items"]) for d in docs for ch in d["chapters"])
@@ -866,7 +885,7 @@ HTML = """<!doctype html>
   __MAIN__
   __SUGGEST__
   <footer style="margin-top:70px;border-top:1px solid var(--ink);padding-top:18px;color:var(--muted);font-size:12px">
-    这是从仓库 Markdown 自动生成的预览页，内容以 <code>docs/*.md</code> 为准 · 非官方，政策以学校通知为准
+    这是从仓库 Markdown 自动生成的预览页，内容以 <code>docs/*.md</code> 为准 · 非官方，政策以学校通知为准 · 最后更新 <span id="last-updated">__UPDATED__</span>
   </footer>
 </main>
 </div>
@@ -884,7 +903,7 @@ GAME_DATA = json.dumps(_game_data(), ensure_ascii=False, separators=(",", ":"))
 out = HTML.replace("__CSS__", CSS + "\n" + FEED_CSS + "\n" + GAME_CSS + "\n" + CAL_CSS).replace("__JS__", FEED_JS + "\n" + JS).replace("__TOC__", "".join(toc)) \
           .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__WEB3FORMS_KEY__", WEB3FORMS_KEY).replace("__TOTAL__", str(total)) \
           .replace("__PCT__", str(pct)).replace("__GAME_JS__", GAME_JS).replace("__GAME_DATA__", GAME_DATA) \
-          .replace("__CAL_JS__", CAL_JS).replace("__CAL_DATA__", CAL_DATA)
+          .replace("__CAL_JS__", CAL_JS).replace("__CAL_DATA__", CAL_DATA).replace("__UPDATED__", TODAY)
 
 os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)
 dest = os.path.join(ROOT, "preview", "index.html")
