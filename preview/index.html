@@ -242,12 +242,56 @@ body.searching .empty.show{display:block}
   .fg-flagwrap img{max-height:140px}
   .fg-result-main strong{font-size:46px}
 }
+
+.cal{border:1px solid var(--ink);background:var(--card);padding:26px 28px 22px;margin:0 0 30px}
+.cal-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.cal-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;color:var(--accent);margin:0 0 8px}
+.cal-h{font-size:22px;margin:0;letter-spacing:-.02em;font-weight:900}
+.cal-ctrl{display:flex;gap:8px;align-items:center}
+.cal-ctrl select{background:var(--paper);border:1px solid var(--ink);padding:6px 8px;font-size:12.5px;font-family:inherit;color:var(--ink);max-width:230px}
+.cal-ctrl button{background:var(--paper);border:1px solid var(--ink);padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.cal-ctrl button:hover{background:var(--ink);color:var(--paper)}
+.cal-now{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:4px}
+.cal-big{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.cal-now-sub{color:var(--muted);font-size:12.5px}
+.cal-pill{display:inline-block;font-family:ui-monospace,monospace;font-size:10px;border:1px solid var(--ink);padding:2px 6px;margin-left:6px;vertical-align:middle}
+.cal-pill.hol{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cal-next{margin:10px 0 4px;font-size:12.5px;color:#3f3a31;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.cal-next b{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:var(--accent)}
+.cal-next .n{background:#f6ecd0;border:1px solid #e2cf9a;padding:1px 6px}
+.cal-next .n.soon{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cal-weeks{margin-top:14px;border-top:1px solid #d8d1c0}
+.cal-wk{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 4px;border-bottom:1px solid #e6e0d2;font-size:12.5px}
+.cal-wk.cur{background:#fff3e6;border-left:3px solid var(--accent);padding-left:8px;margin-left:-12px;padding-right:8px}
+.cal-wk.past{color:#a09a8c}
+.cal-wk-side{display:flex;flex-direction:column;gap:2px}
+.cal-wk-side b{font-size:12.5px}
+.cal-wk-side span{font-family:ui-monospace,monospace;font-size:10px;color:var(--muted)}
+.cal-wk-evs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.cal-ev{display:inline-block;border:1px solid #d8d1c0;background:var(--paper);padding:1px 6px;font-size:11.5px;line-height:1.5}
+.cal-ev i{font-style:normal;font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);margin-right:4px}
+.cal-ev.k-holiday{border-color:#f04b1c;color:#b5320c}
+.cal-ev.k-school{border-color:var(--green);color:var(--green)}
+.cal-ev.k-practice{border-color:#9a7b2e;color:#7a5f17}
+.cal-ev.k-activity{border-color:#2f6f4e;background:#eaf3ec}
+.cal-wk-empty{color:#b0a999;font-size:11.5px}
+.cal-note{margin:3px 0;display:block;font-size:11.5px;color:var(--muted)}
+.cal-foot{margin:14px 0 0;font-size:11.5px;color:var(--muted)}
+.cal-foot a{text-decoration:underline}
+.cal-empty{display:none}
+@media (max-width:640px){
+  .cal{padding:18px 16px 16px}
+  .cal-wk{grid-template-columns:84px minmax(0,1fr);gap:6px}
+  .cal-h{font-size:18px}
+  .cal-big{font-size:21px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <aside>
   <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="BLCU Guide"><span class="brand-name">北语生存指南</span><small>BLCU SURVIVAL GUIDE</small></div>
+  <a class="game-entry" href="#cal"><span>📅</span>校历<em>按日期自动定位</em></a>
   <a class="game-entry" href="#game"><span>🎮</span>国旗猜猜看<em>小游戏</em></a>
   <input class="search" id="search" placeholder="搜索（按 / 聚焦）">
   <div class="stat" id="hit"></div>
@@ -279,7 +323,23 @@ body.searching .empty.show{display:block}
 <p class="home-contact">想补充或纠错：<a href="mailto:2071928732@qq.com">2071928732@qq.com</a> ｜ QQ 207198732<br>或者直接在 <a href="https://github.com/daibademeizhi/BLCU-Guide">GitHub</a> 提 Issue / PR。</p>
 </div>
 </div>
-</section><section class="game" id="game" aria-labelledby="game-title">
+</section><section class="cal" id="cal">
+  <div class="cal-top">
+    <div class="cal-hd">
+      <div class="cal-kicker">BLCU CALENDAR · 校历</div>
+      <h2 class="cal-h">这个学期，什么时候上课、放假？</h2>
+    </div>
+    <div class="cal-ctrl">
+      <select id="calSem" aria-label="选择学期"></select>
+      <button type="button" id="calToday">回到今天</button>
+    </div>
+  </div>
+  <div class="cal-now" id="calNow"></div>
+  <div class="cal-next" id="calNext"></div>
+  <div class="cal-weeks" id="calWeeks"></div>
+  <p class="cal-foot" id="calFoot"></p>
+</section>
+<section class="game" id="game" aria-labelledby="game-title">
   <div class="game-head">
     <div class="game-kicker">MINI GAME / 国旗猜猜看</div>
     <h2 id="game-title">国旗猜猜看</h2>
@@ -808,6 +868,1056 @@ body.searching .empty.show{display:block}
   });
 
   renderBest();
+})();
+</script>
+<script>window.CAL_DATA={
+ "source": "https://www.blcu.edu.cn/byxl.htm",
+ "updated": "2026-12-17",
+ "semesters": [
+  {
+   "id": "2025-2026-1",
+   "name": "2025—2026 学年第一学期",
+   "year1": 2025,
+   "year2": 2026,
+   "term": 1,
+   "file": "beijingyuyandaxue2025_2026xuenianxiaoli251204.pdf",
+   "start": "2025-09-01",
+   "end": "2026-03-01",
+   "weeks": [
+    {
+     "label": "报到",
+     "num": null,
+     "start": "2025-09-01",
+     "end": "2025-09-07",
+     "notes": [
+      "9月5日在校生报到，中国本科生领取教材"
+     ]
+    },
+    {
+     "label": "一",
+     "num": 1,
+     "start": "2025-09-08",
+     "end": "2025-09-14",
+     "notes": [
+      "9月8日全校上课"
+     ]
+    },
+    {
+     "label": "二",
+     "num": 2,
+     "start": "2025-09-15",
+     "end": "2025-09-21",
+     "notes": []
+    },
+    {
+     "label": "三",
+     "num": 3,
+     "start": "2025-09-22",
+     "end": "2025-09-28",
+     "notes": []
+    },
+    {
+     "label": "四",
+     "num": 4,
+     "start": "2025-09-29",
+     "end": "2025-10-05",
+     "notes": [
+      "10月1日至8日国庆节中秋节放假"
+     ]
+    },
+    {
+     "label": "五",
+     "num": 5,
+     "start": "2025-10-06",
+     "end": "2025-10-12",
+     "notes": []
+    },
+    {
+     "label": "六",
+     "num": 6,
+     "start": "2025-10-13",
+     "end": "2025-10-19",
+     "notes": []
+    },
+    {
+     "label": "七",
+     "num": 7,
+     "start": "2025-10-20",
+     "end": "2025-10-26",
+     "notes": []
+    },
+    {
+     "label": "八",
+     "num": 8,
+     "start": "2025-10-27",
+     "end": "2025-11-02",
+     "notes": []
+    },
+    {
+     "label": "九",
+     "num": 9,
+     "start": "2025-11-03",
+     "end": "2025-11-09",
+     "notes": []
+    },
+    {
+     "label": "十",
+     "num": 10,
+     "start": "2025-11-10",
+     "end": "2025-11-16",
+     "notes": []
+    },
+    {
+     "label": "十一",
+     "num": 11,
+     "start": "2025-11-17",
+     "end": "2025-11-23",
+     "notes": []
+    },
+    {
+     "label": "十二",
+     "num": 12,
+     "start": "2025-11-24",
+     "end": "2025-11-30",
+     "notes": []
+    },
+    {
+     "label": "十三",
+     "num": 13,
+     "start": "2025-12-01",
+     "end": "2025-12-07",
+     "notes": []
+    },
+    {
+     "label": "十四",
+     "num": 14,
+     "start": "2025-12-08",
+     "end": "2025-12-14",
+     "notes": []
+    },
+    {
+     "label": "十五",
+     "num": 15,
+     "start": "2025-12-15",
+     "end": "2025-12-21",
+     "notes": []
+    },
+    {
+     "label": "十六",
+     "num": 16,
+     "start": "2025-12-22",
+     "end": "2025-12-28",
+     "notes": []
+    },
+    {
+     "label": "十七",
+     "num": 17,
+     "start": "2025-12-29",
+     "end": "2026-01-04",
+     "notes": [
+      "1月1日至3日元旦放假"
+     ]
+    },
+    {
+     "label": "十八",
+     "num": 18,
+     "start": "2026-01-05",
+     "end": "2026-01-11",
+     "notes": []
+    },
+    {
+     "label": "读书实践",
+     "num": null,
+     "start": "2026-01-12",
+     "end": "2026-01-18",
+     "notes": [
+      "1月12日至16日读书实践周。1月17日至3月5日全校学生放寒假。教职工放假时间按照学校办公室通知执行"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "date": "2025-09-05",
+     "end": "2025-09-05",
+     "title": "在校生报到，中国本科生领取教材",
+     "kind": "school",
+     "week": "报到"
+    },
+    {
+     "date": "2025-09-08",
+     "end": "2025-09-08",
+     "title": "全校上课",
+     "kind": "school",
+     "week": "一"
+    },
+    {
+     "date": "2025-10-01",
+     "end": "2025-10-08",
+     "title": "国庆节中秋节放假",
+     "kind": "holiday",
+     "week": "四"
+    },
+    {
+     "date": "2026-01-01",
+     "end": "2026-01-03",
+     "title": "元旦放假",
+     "kind": "holiday",
+     "week": "十七"
+    },
+    {
+     "date": "2026-01-12",
+     "end": "2026-01-16",
+     "title": "读书实践周",
+     "kind": "practice",
+     "week": "读书实践"
+    },
+    {
+     "date": "2026-01-17",
+     "end": "2026-03-05",
+     "title": "全校学生放寒假",
+     "kind": "holiday",
+     "week": "读书实践"
+    },
+    {
+     "date": "2026-02-17",
+     "end": "2026-02-17",
+     "title": "春节",
+     "kind": "other"
+    }
+   ]
+  },
+  {
+   "id": "2025-2026-2",
+   "name": "2025—2026 学年第二学期",
+   "year1": 2025,
+   "year2": 2026,
+   "term": 2,
+   "file": "beijingyuyandaxue2025_2026xuenianxiaoli251204.pdf",
+   "start": "2026-03-02",
+   "end": "2026-08-30",
+   "weeks": [
+    {
+     "label": "报到",
+     "num": null,
+     "start": "2026-03-02",
+     "end": "2026-03-08",
+     "notes": [
+      "3月6日在校生报到，中国本科生领取教材"
+     ]
+    },
+    {
+     "label": "一",
+     "num": 1,
+     "start": "2026-03-09",
+     "end": "2026-03-15",
+     "notes": [
+      "3月9日全校上课"
+     ]
+    },
+    {
+     "label": "二",
+     "num": 2,
+     "start": "2026-03-16",
+     "end": "2026-03-22",
+     "notes": []
+    },
+    {
+     "label": "三",
+     "num": 3,
+     "start": "2026-03-23",
+     "end": "2026-03-29",
+     "notes": []
+    },
+    {
+     "label": "四",
+     "num": 4,
+     "start": "2026-03-30",
+     "end": "2026-04-05",
+     "notes": [
+      "4月4日至6日清明节放假"
+     ]
+    },
+    {
+     "label": "五",
+     "num": 5,
+     "start": "2026-04-06",
+     "end": "2026-04-12",
+     "notes": []
+    },
+    {
+     "label": "六",
+     "num": 6,
+     "start": "2026-04-13",
+     "end": "2026-04-19",
+     "notes": [
+      "第六周安排全校运动会"
+     ]
+    },
+    {
+     "label": "七",
+     "num": 7,
+     "start": "2026-04-20",
+     "end": "2026-04-26",
+     "notes": []
+    },
+    {
+     "label": "读书实践",
+     "num": null,
+     "start": "2026-04-27",
+     "end": "2026-05-03",
+     "notes": [
+      "4月27日至30日读书实践周",
+      "5月1日至5日劳动节放假"
+     ]
+    },
+    {
+     "label": "八",
+     "num": 8,
+     "start": "2026-05-04",
+     "end": "2026-05-10",
+     "notes": []
+    },
+    {
+     "label": "九",
+     "num": 9,
+     "start": "2026-05-11",
+     "end": "2026-05-17",
+     "notes": []
+    },
+    {
+     "label": "十",
+     "num": 10,
+     "start": "2026-05-18",
+     "end": "2026-05-24",
+     "notes": []
+    },
+    {
+     "label": "十一",
+     "num": 11,
+     "start": "2026-05-25",
+     "end": "2026-05-31",
+     "notes": []
+    },
+    {
+     "label": "十二",
+     "num": 12,
+     "start": "2026-06-01",
+     "end": "2026-06-07",
+     "notes": []
+    },
+    {
+     "label": "十三",
+     "num": 13,
+     "start": "2026-06-08",
+     "end": "2026-06-14",
+     "notes": []
+    },
+    {
+     "label": "十四",
+     "num": 14,
+     "start": "2026-06-15",
+     "end": "2026-06-21",
+     "notes": [
+      "6月19日至21日端午节放假"
+     ]
+    },
+    {
+     "label": "十五",
+     "num": 15,
+     "start": "2026-06-22",
+     "end": "2026-06-28",
+     "notes": [
+      "第十五周安排夏季毕业典礼"
+     ]
+    },
+    {
+     "label": "十六",
+     "num": 16,
+     "start": "2026-06-29",
+     "end": "2026-07-05",
+     "notes": []
+    },
+    {
+     "label": "十七",
+     "num": 17,
+     "start": "2026-07-06",
+     "end": "2026-07-12",
+     "notes": []
+    },
+    {
+     "label": "十八",
+     "num": 18,
+     "start": "2026-07-13",
+     "end": "2026-07-19",
+     "notes": [
+      "7月20日至9月3日全校学生放暑假。教职工放假时间按照学校办公室通知执行"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "date": "2026-03-06",
+     "end": "2026-03-06",
+     "title": "在校生报到，中国本科生领取教材",
+     "kind": "school",
+     "week": "报到"
+    },
+    {
+     "date": "2026-03-09",
+     "end": "2026-03-09",
+     "title": "全校上课",
+     "kind": "school",
+     "week": "一"
+    },
+    {
+     "date": "2026-04-04",
+     "end": "2026-04-06",
+     "title": "清明节放假",
+     "kind": "holiday",
+     "week": "四"
+    },
+    {
+     "date": "2026-04-13",
+     "end": "2026-04-13",
+     "title": "第六周安排全校运动会",
+     "kind": "activity",
+     "week": "六"
+    },
+    {
+     "date": "2026-04-27",
+     "end": "2026-04-30",
+     "title": "读书实践周",
+     "kind": "practice",
+     "week": "读书实践"
+    },
+    {
+     "date": "2026-05-01",
+     "end": "2026-05-05",
+     "title": "劳动节放假",
+     "kind": "holiday",
+     "week": "读书实践"
+    },
+    {
+     "date": "2026-06-19",
+     "end": "2026-06-21",
+     "title": "端午节放假",
+     "kind": "holiday",
+     "week": "十四"
+    },
+    {
+     "date": "2026-06-22",
+     "end": "2026-06-22",
+     "title": "第十五周安排夏季毕业典礼",
+     "kind": "activity",
+     "week": "十五"
+    },
+    {
+     "date": "2026-07-20",
+     "end": "2026-09-03",
+     "title": "全校学生放暑假",
+     "kind": "holiday",
+     "week": "十八"
+    }
+   ]
+  },
+  {
+   "id": "2026-2027-1",
+   "name": "2026—2027 学年第一学期",
+   "year1": 2026,
+   "year2": 2027,
+   "term": 1,
+   "file": "beijingyuyandaxue2026_2027xuenianxiaoli251204.pdf",
+   "start": "2026-08-31",
+   "end": "2027-02-21",
+   "weeks": [
+    {
+     "label": "报到",
+     "num": null,
+     "start": "2026-08-31",
+     "end": "2026-09-06",
+     "notes": [
+      "9月4日在校生报到，中国本科生领取教材"
+     ]
+    },
+    {
+     "label": "一",
+     "num": 1,
+     "start": "2026-09-07",
+     "end": "2026-09-13",
+     "notes": [
+      "9月7日全校上课"
+     ]
+    },
+    {
+     "label": "二",
+     "num": 2,
+     "start": "2026-09-14",
+     "end": "2026-09-20",
+     "notes": []
+    },
+    {
+     "label": "三",
+     "num": 3,
+     "start": "2026-09-21",
+     "end": "2026-09-27",
+     "notes": [
+      "9月25日至27日中秋节放假"
+     ]
+    },
+    {
+     "label": "四",
+     "num": 4,
+     "start": "2026-09-28",
+     "end": "2026-10-04",
+     "notes": [
+      "10月1日至7日国庆节放假"
+     ]
+    },
+    {
+     "label": "五",
+     "num": 5,
+     "start": "2026-10-05",
+     "end": "2026-10-11",
+     "notes": []
+    },
+    {
+     "label": "六",
+     "num": 6,
+     "start": "2026-10-12",
+     "end": "2026-10-18",
+     "notes": []
+    },
+    {
+     "label": "七",
+     "num": 7,
+     "start": "2026-10-19",
+     "end": "2026-10-25",
+     "notes": []
+    },
+    {
+     "label": "八",
+     "num": 8,
+     "start": "2026-10-26",
+     "end": "2026-11-01",
+     "notes": []
+    },
+    {
+     "label": "九",
+     "num": 9,
+     "start": "2026-11-02",
+     "end": "2026-11-08",
+     "notes": []
+    },
+    {
+     "label": "十",
+     "num": 10,
+     "start": "2026-11-09",
+     "end": "2026-11-15",
+     "notes": []
+    },
+    {
+     "label": "十一",
+     "num": 11,
+     "start": "2026-11-16",
+     "end": "2026-11-22",
+     "notes": []
+    },
+    {
+     "label": "十二",
+     "num": 12,
+     "start": "2026-11-23",
+     "end": "2026-11-29",
+     "notes": []
+    },
+    {
+     "label": "十三",
+     "num": 13,
+     "start": "2026-11-30",
+     "end": "2026-12-06",
+     "notes": []
+    },
+    {
+     "label": "十四",
+     "num": 14,
+     "start": "2026-12-07",
+     "end": "2026-12-13",
+     "notes": []
+    },
+    {
+     "label": "十五",
+     "num": 15,
+     "start": "2026-12-14",
+     "end": "2026-12-20",
+     "notes": []
+    },
+    {
+     "label": "十六",
+     "num": 16,
+     "start": "2026-12-21",
+     "end": "2026-12-27",
+     "notes": []
+    },
+    {
+     "label": "十七",
+     "num": 17,
+     "start": "2026-12-28",
+     "end": "2027-01-03",
+     "notes": [
+      "元旦假期按照学校办公室通知执行"
+     ]
+    },
+    {
+     "label": "十八",
+     "num": 18,
+     "start": "2027-01-04",
+     "end": "2027-01-10",
+     "notes": []
+    },
+    {
+     "label": "读书实践",
+     "num": null,
+     "start": "2027-01-11",
+     "end": "2027-01-17",
+     "notes": [
+      "1月11日至15日读书实践周。1月16日至2月25日全校学生放寒假。教职工放假时间按照学校办公室通知执行"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "date": "2026-09-04",
+     "end": "2026-09-04",
+     "title": "在校生报到，中国本科生领取教材",
+     "kind": "school",
+     "week": "报到"
+    },
+    {
+     "date": "2026-09-07",
+     "end": "2026-09-07",
+     "title": "全校上课",
+     "kind": "school",
+     "week": "一"
+    },
+    {
+     "date": "2026-09-25",
+     "end": "2026-09-27",
+     "title": "中秋节放假",
+     "kind": "holiday",
+     "week": "三"
+    },
+    {
+     "date": "2026-10-01",
+     "end": "2026-10-07",
+     "title": "国庆节放假",
+     "kind": "holiday",
+     "week": "四"
+    },
+    {
+     "date": "2027-01-01",
+     "end": "2027-01-01",
+     "title": "元旦",
+     "kind": "other"
+    },
+    {
+     "date": "2027-01-11",
+     "end": "2027-01-15",
+     "title": "读书实践周",
+     "kind": "practice",
+     "week": "读书实践"
+    },
+    {
+     "date": "2027-01-16",
+     "end": "2027-02-25",
+     "title": "全校学生放寒假",
+     "kind": "holiday",
+     "week": "读书实践"
+    },
+    {
+     "date": "2027-02-06",
+     "end": "2027-02-06",
+     "title": "春节",
+     "kind": "other"
+    }
+   ]
+  },
+  {
+   "id": "2026-2027-2",
+   "name": "2026—2027 学年第二学期",
+   "year1": 2026,
+   "year2": 2027,
+   "term": 2,
+   "file": "beijingyuyandaxue2026_2027xuenianxiaoli251204.pdf",
+   "start": "2027-02-22",
+   "end": "2027-09-02",
+   "weeks": [
+    {
+     "label": "报到",
+     "num": null,
+     "start": "2027-02-22",
+     "end": "2027-02-28",
+     "notes": [
+      "2月26日在校生报到，中国本科生领取教材"
+     ]
+    },
+    {
+     "label": "一",
+     "num": 1,
+     "start": "2027-03-01",
+     "end": "2027-03-07",
+     "notes": [
+      "3月1日全校上课"
+     ]
+    },
+    {
+     "label": "二",
+     "num": 2,
+     "start": "2027-03-08",
+     "end": "2027-03-14",
+     "notes": []
+    },
+    {
+     "label": "三",
+     "num": 3,
+     "start": "2027-03-15",
+     "end": "2027-03-21",
+     "notes": []
+    },
+    {
+     "label": "四",
+     "num": 4,
+     "start": "2027-03-22",
+     "end": "2027-03-28",
+     "notes": []
+    },
+    {
+     "label": "五",
+     "num": 5,
+     "start": "2027-03-29",
+     "end": "2027-04-04",
+     "notes": []
+    },
+    {
+     "label": "六",
+     "num": 6,
+     "start": "2027-04-05",
+     "end": "2027-04-11",
+     "notes": [
+      "清明节假期按照学校办公室通知执行"
+     ]
+    },
+    {
+     "label": "七",
+     "num": 7,
+     "start": "2027-04-12",
+     "end": "2027-04-18",
+     "notes": [
+      "第七周安排全校运动会"
+     ]
+    },
+    {
+     "label": "八",
+     "num": 8,
+     "start": "2027-04-19",
+     "end": "2027-04-25",
+     "notes": []
+    },
+    {
+     "label": "读书实践",
+     "num": null,
+     "start": "2027-04-26",
+     "end": "2027-05-02",
+     "notes": [
+      "4月26日至30日读书实践周",
+      "劳动节假期按照学校办公室通知执行"
+     ]
+    },
+    {
+     "label": "九",
+     "num": 9,
+     "start": "2027-05-03",
+     "end": "2027-05-09",
+     "notes": []
+    },
+    {
+     "label": "十",
+     "num": 10,
+     "start": "2027-05-10",
+     "end": "2027-05-16",
+     "notes": []
+    },
+    {
+     "label": "十一",
+     "num": 11,
+     "start": "2027-05-17",
+     "end": "2027-05-23",
+     "notes": []
+    },
+    {
+     "label": "十二",
+     "num": 12,
+     "start": "2027-05-24",
+     "end": "2027-05-30",
+     "notes": []
+    },
+    {
+     "label": "十三",
+     "num": 13,
+     "start": "2027-05-31",
+     "end": "2027-06-06",
+     "notes": []
+    },
+    {
+     "label": "十四",
+     "num": 14,
+     "start": "2027-06-07",
+     "end": "2027-06-13",
+     "notes": [
+      "端午节假期按照学校办公室通知执行"
+     ]
+    },
+    {
+     "label": "十五",
+     "num": 15,
+     "start": "2027-06-14",
+     "end": "2027-06-20",
+     "notes": [
+      "第十五周安排夏季毕业典礼"
+     ]
+    },
+    {
+     "label": "十六",
+     "num": 16,
+     "start": "2027-06-21",
+     "end": "2027-06-27",
+     "notes": []
+    },
+    {
+     "label": "十七",
+     "num": 17,
+     "start": "2027-06-28",
+     "end": "2027-07-04",
+     "notes": []
+    },
+    {
+     "label": "十八",
+     "num": 18,
+     "start": "2027-07-05",
+     "end": "2027-07-11",
+     "notes": [
+      "7月12日至9月2日全校学生放暑假。教职工放假时间按照学校办公室通知执行"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "date": "2027-02-26",
+     "end": "2027-02-26",
+     "title": "在校生报到，中国本科生领取教材",
+     "kind": "school",
+     "week": "报到"
+    },
+    {
+     "date": "2027-03-01",
+     "end": "2027-03-01",
+     "title": "全校上课",
+     "kind": "school",
+     "week": "一"
+    },
+    {
+     "date": "2027-04-05",
+     "end": "2027-04-05",
+     "title": "清明节",
+     "kind": "other"
+    },
+    {
+     "date": "2027-04-12",
+     "end": "2027-04-12",
+     "title": "第七周安排全校运动会",
+     "kind": "activity",
+     "week": "七"
+    },
+    {
+     "date": "2027-04-26",
+     "end": "2027-04-30",
+     "title": "读书实践周",
+     "kind": "practice",
+     "week": "读书实践"
+    },
+    {
+     "date": "2027-05-01",
+     "end": "2027-05-01",
+     "title": "劳动节",
+     "kind": "other"
+    },
+    {
+     "date": "2027-06-09",
+     "end": "2027-06-09",
+     "title": "端午节",
+     "kind": "other"
+    },
+    {
+     "date": "2027-06-14",
+     "end": "2027-06-14",
+     "title": "第十五周安排夏季毕业典礼",
+     "kind": "activity",
+     "week": "十五"
+    },
+    {
+     "date": "2027-07-12",
+     "end": "2027-09-02",
+     "title": "全校学生放暑假",
+     "kind": "holiday",
+     "week": "十八"
+    }
+   ]
+  }
+ ]
+};</script>
+<script>(function () {
+  var DATA = window.CAL_DATA || { semesters: [] };
+  var root = document.getElementById('cal');
+  if (!root) return;
+  var sems = (DATA.semesters || []).slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  if (!sems.length) { root.classList.add('cal-empty'); return; }
+
+  var sel = document.getElementById('calSem');
+  var nowBox = document.getElementById('calNow');
+  var nextBox = document.getElementById('calNext');
+  var weeksBox = document.getElementById('calWeeks');
+  var foot = document.getElementById('calFoot');
+  var WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  function parse(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  function fmtRange(a, b) {
+    if (a === b) return fmt(parse(a));
+    var da = parse(a), db = parse(b);
+    if (da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth())
+      return (da.getMonth() + 1) + '月' + da.getDate() + '日—' + db.getDate() + '日';
+    return (da.getMonth() + 1) + '月' + da.getDate() + '日—' + (db.getMonth() + 1) + '月' + db.getDate() + '日';
+  }
+  function today0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  var TODAY = today0();
+  function daysFrom(s) { return Math.round((parse(s) - TODAY) / 86400000); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function inRange(s, a, b) { return parse(a) <= s && s <= parse(b); }
+
+  function findCurrent() {
+    for (var i = 0; i < sems.length; i++) {
+      if (inRange(TODAY, sems[i].start, sems[i].end)) return sems[i];
+    }
+    var up = sems.filter(function (s) { return parse(s.start) > TODAY; });
+    if (up.length) return up[0];
+    return sems[sems.length - 1];
+  }
+  var curId = findCurrent().id;
+
+  sems.forEach(function (s) {
+    var o = el('option', null, s.name + (s.id === curId ? '（当前）' : ''));
+    o.value = s.id;
+    sel.appendChild(o);
+  });
+  sel.value = curId;
+
+  function byId(id) { for (var i = 0; i < sems.length; i++) if (sems[i].id === id) return sems[i]; return sems[0]; }
+
+  function render() {
+    var s = byId(sel.value);
+    var t = TODAY;
+    nowBox.textContent = '';
+    nextBox.textContent = '';
+    weeksBox.textContent = '';
+
+    var inThis = inRange(t, s.start, s.end);
+    var week = null;
+    if (inThis) {
+      for (var i = 0; i < s.weeks.length; i++) {
+        if (inRange(t, s.weeks[i].start, s.weeks[i].end)) { week = s.weeks[i]; break; }
+      }
+    }
+
+    // 当前状态行
+    if (inThis && week) {
+      var label = week.num ? '第 ' + week.num + ' 周' : week.label;
+      nowBox.appendChild(el('span', 'cal-big', label));
+      var sub = el('span', 'cal-now-sub', fmt(t) + ' ' + WD[t.getDay()] + ' · ' + s.name + ' · 本周 ' + fmtRange(week.start, week.end));
+      nowBox.appendChild(sub);
+    } else if (inThis) {
+      nowBox.appendChild(el('span', 'cal-big', '假期中'));
+      nowBox.appendChild(el('span', 'cal-now-sub', fmt(t) + ' ' + WD[t.getDay()] + ' · ' + s.name + ' · 校历周次已结束'));
+    } else if (parse(s.start) > t) {
+      var left = daysFrom(s.start);
+      nowBox.appendChild(el('span', 'cal-big', '距开学还有 ' + left + ' 天'));
+      nowBox.appendChild(el('span', 'cal-now-sub', s.name + ' · ' + fmtRange(s.start, s.end)));
+    } else {
+      nowBox.appendChild(el('span', 'cal-big', '这个学期已经结束'));
+      nowBox.appendChild(el('span', 'cal-now-sub', s.name + ' · ' + fmtRange(s.start, s.end)));
+    }
+    // 正在放假？
+    if (inThis) {
+      var act = (s.events || []).filter(function (e) {
+        return e.kind === 'holiday' && inRange(t, e.date, e.end);
+      })[0];
+      if (act) nowBox.appendChild(el('span', 'cal-pill hol', '正在放假：' + act.title));
+    }
+
+    // 接下来
+    var upcoming = (s.events || []).filter(function (e) { return parse(e.end) >= t; }).slice(0, 5);
+    if (inThis && upcoming.length) {
+      nextBox.appendChild(el('b', null, '接下来'));
+      upcoming.forEach(function (e) {
+        var txt;
+        if (inRange(t, e.date, e.end)) txt = '进行中';
+        else { var n = daysFrom(e.date); txt = n <= 0 ? '今天' : '还有 ' + n + ' 天'; }
+        var chip = el('span', 'n' + (txt === '进行中' ? ' soon' : ''), fmtRange(e.date, e.end) + ' ' + e.title + '（' + txt + '）');
+        nextBox.appendChild(chip);
+      });
+    }
+
+    // 周列表
+    s.weeks.forEach(function (w) {
+      var cls = 'cal-wk';
+      if (inThis) {
+        if (inRange(t, w.start, w.end)) cls += ' cur';
+        else if (parse(w.end) < t) cls += ' past';
+      } else if (parse(w.end) < t) cls += ' past';
+      var rowDiv = el('div', cls);
+      var side = el('div', 'cal-wk-side');
+      side.appendChild(el('b', null, w.num ? '第 ' + w.num + ' 周' : w.label));
+      side.appendChild(el('span', null, (parse(w.start).getMonth() + 1) + '/' + parse(w.start).getDate() + '–' + (parse(w.end).getMonth() + 1) + '/' + parse(w.end).getDate()));
+      rowDiv.appendChild(side);
+      var evs = el('div', 'cal-wk-evs');
+      var hit = (s.events || []).filter(function (e) { return e.date <= w.end && e.end >= w.start; });
+      hit.forEach(function (e) {
+        var c = el('span', 'cal-ev k-' + e.kind);
+        c.appendChild(el('i', null, fmtRange(e.date, e.end)));
+        c.appendChild(document.createTextNode(e.title));
+        evs.appendChild(c);
+      });
+      (w.notes || []).forEach(function (n) {
+        if (!/\d/.test(n)) {
+          var p = el('span', 'cal-note', '备注：' + n);
+          evs.appendChild(p);
+        }
+      });
+      if (!evs.childNodes.length) evs.appendChild(el('span', 'cal-wk-empty', '—'));
+      rowDiv.appendChild(evs);
+      weeksBox.appendChild(rowDiv);
+    });
+
+    foot.textContent = '';
+    foot.appendChild(document.createTextNode('数据来自 '));
+    var a = el('a', null, '北语官网「北语校历」');
+    a.href = DATA.source || 'https://www.blcu.edu.cn/byxl.htm';
+    a.target = '_blank'; a.rel = 'noopener';
+    foot.appendChild(a);
+    foot.appendChild(document.createTextNode(' · 更新于 ' + (DATA.updated || '未知') + ' · 按打开页面的日期自动定位当前学期；学校临时调整的，以学校通知为准。'));
+  }
+
+  sel.addEventListener('change', render);
+  var tbtn = document.getElementById('calToday');
+  if (tbtn) tbtn.addEventListener('click', function () { sel.value = curId; render(); });
+  render();
 })();
 </script>
 <script>

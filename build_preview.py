@@ -109,6 +109,16 @@ GAME_HTML = _read_game("game.html")
 GAME_CSS = _read_game("game.css")
 GAME_JS = _read_game("game.js")
 
+def _read_cal(name):
+    p = os.path.join(ROOT, name)
+    return io.open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+
+CAL_HTML = _read_cal("calendar.html")
+CAL_CSS = _read_cal("calendar.css")
+CAL_JS = _read_cal("calendar.js")
+_calpath = os.path.join(ROOT, "data", "calendar.json")
+CAL_DATA = io.open(_calpath, encoding="utf-8").read() if os.path.isfile(_calpath) else '{"semesters":[]}'
+
 TODO_RE = re.compile(r"【待填[：:][^】]*】|【待填】")
 
 
@@ -332,7 +342,7 @@ total = sum(len(ch["items"]) for d in docs for ch in d["chapters"])
 todo_items = sum(1 for d in docs for ch in d["chapters"] for it in ch["items"] if TODO_RE.search(it["html"]))
 pct = round((total - todo_items) / total * 100) if total else 0
 
-toc, main = [], [HOME, GAME_HTML]
+toc, main = [], [HOME, CAL_HTML, GAME_HTML]
 for d in docs:
     dnum = {"01": "一", "02": "二", "03": "三", "04": "四", "05": "五"}[d["code"]]
     toc.append('<div class="toc-part"><a class="toc-part-link" href="#p%s"><span>%s</span>%s</a>' % (d["code"], dnum, d["cn"]))
@@ -619,6 +629,7 @@ HTML = """<!doctype html>
 <div class="wrap">
 <aside>
   <div class="brand"><img class="logo" src="__LOGO__" alt="BLCU Guide"><span class="brand-name">北语生存指南</span><small>BLCU SURVIVAL GUIDE</small></div>
+  <a class="game-entry" href="#cal"><span>📅</span>校历<em>按日期自动定位</em></a>
   <a class="game-entry" href="#game"><span>🎮</span>国旗猜猜看<em>小游戏</em></a>
   <input class="search" id="search" placeholder="搜索（按 / 聚焦）">
   <div class="stat" id="hit"></div>
@@ -642,14 +653,17 @@ HTML = """<!doctype html>
 <div id="lb"><img alt="点击任意处关闭"></div>
 <script>window.FG_DATA=__GAME_DATA__;</script>
 <script>__GAME_JS__</script>
+<script>window.CAL_DATA=__CAL_DATA__;</script>
+<script>__CAL_JS__</script>
 <script>__JS__</script>
 </body>
 </html>"""
 
 GAME_DATA = json.dumps(_game_data(), ensure_ascii=False, separators=(",", ":"))
-out = HTML.replace("__CSS__", CSS + "\n" + GAME_CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
+out = HTML.replace("__CSS__", CSS + "\n" + GAME_CSS + "\n" + CAL_CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
           .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__WEB3FORMS_KEY__", WEB3FORMS_KEY).replace("__TOTAL__", str(total)) \
-          .replace("__PCT__", str(pct)).replace("__GAME_JS__", GAME_JS).replace("__GAME_DATA__", GAME_DATA)
+          .replace("__PCT__", str(pct)).replace("__GAME_JS__", GAME_JS).replace("__GAME_DATA__", GAME_DATA) \
+          .replace("__CAL_JS__", CAL_JS).replace("__CAL_DATA__", CAL_DATA)
 
 os.makedirs(os.path.join(ROOT, "preview"), exist_ok=True)
 dest = os.path.join(ROOT, "preview", "index.html")

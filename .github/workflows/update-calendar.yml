@@ -1,0 +1,47 @@
+name: 自动更新校历
+
+on:
+  schedule:
+    # 每周一 02:17 UTC（北京时间 10:17）检查官网有没有新校历
+    - cron: '17 2 * * 1'
+  workflow_dispatch: {}
+  push:
+    paths:
+      - 'scripts/update_calendar.py'
+      - '.github/workflows/update-calendar.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装 PyMuPDF
+        run: pip install pymupdf
+
+      - name: 抓取并解析官网校历
+        run: python scripts/update_calendar.py
+
+      - name: 重新生成网页
+        run: python build_preview.py && cp preview/index.html 北语生存指南-预览.html
+
+      - name: 有变化才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/calendar.json index.html preview/index.html 北语生存指南-预览.html
+          if git diff --cached --quiet; then
+            echo "校历没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 自动更新校历"
+          git push
