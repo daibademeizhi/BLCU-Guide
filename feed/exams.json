@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-12-17",
+  "notes": [
+    "北语本科外语专业覆盖英、法、日、阿、西、朝、德、意、葡、俄、土、印尼、罗马尼亚、波斯；考试中心官网明确设点的对应语言大考集中在英、日、韩、法。本栏按“北语设考点”收录，不拿校外考试凑数。",
+    "北语还设 PSC、NAT、GRE、PETS、WSK、HSK 考点，本栏先列 7 类常用考试；具体场次、报名与入校要求以各考试官网和北语考试中心通知为准。"
+  ],
+  "exams": [
+    {
+      "id": "cet",
+      "language": "英语",
+      "langCode": "en",
+      "abbr": "CET-4 / CET-6",
+      "name": "全国大学英语四、六级考试",
+      "status": "本期已考",
+      "tone": "done",
+      "headline": "2026 下半年场 · 12 月 12 日已考",
+      "next": "下一场通常在 2027 年上半年；考试与报名时间待官宣。",
+      "schedule": "2026-12-12 笔试：四级 9:00–11:20，六级 15:00–17:25；口试 11 月 21–22 日已考（以准考证为准）。",
+      "registration": "2026 下半年报名已截止。各校报名时间不同，2027 上半年以学校教务通知为准。",
+      "location": "校内组织报名与考试；报名、准考证和成绩均在全国大学英语四、六级考试报名网。",
+      "links": [
+        {"label": "报名入口", "url": "https://cet-bm.neea.edu.cn/"},
+        {"label": "2026 下半年报名通知", "url": "https://cet.neea.edu.cn/html1/report/2609/1-1.htm"}
+      ],
+      "source": "中国教育考试网 · 北语教务处"
+    },
+    {
+      "id": "ielts",
+      "language": "英语",
+      "langCode": "en",
+      "abbr": "IELTS",
+      "name": "雅思考试",
+      "status": "可查场次",
+      "tone": "open",
+      "headline": "北语考点 · 纸笔与机考均有开设",
+      "next": "场次与考位在报名网站实时更新，没有固定“下一场”。",
+      "schedule": "全年多场；报名时在教育部教育考试院雅思报名网站选择“北京语言大学”考点。",
+      "registration": "按报名网站显示的场次和截止时间报名；具体考场以准考证为准。",
+      "location": "北语考点；笔试教一楼，口试逸夫教学楼（部分考试安排以准考证为准）。",
+      "links": [
+        {"label": "报名入口", "url": "https://ielts.neea.cn/"},
+        {"label": "北语考点介绍", "url": "https://exam.blcu.edu.cn/info/1008/1152.htm"},
+        {"label": "考生入校须知", "url": "https://exam.blcu.edu.cn/info/1006/1250.htm"}
+      ],
+      "source": "教育部教育考试院 · 北语考试中心"
+    },
+    {
+      "id": "toefl",
+      "language": "英语",
+      "langCode": "en",
+      "abbr": "TOEFL iBT",
+      "name": "托福网考",
+      "status": "可查场次",
+      "tone": "open",
+      "headline": "北语考点 · 托福网考",
+      "next": "场次与考位在报名网站实时更新，没有固定“下一场”。",
+      "schedule": "北语考试中心设托福网考考场，全年多场；报名时在教育部教育考试院托福报名网站选择“北京语言大学”考点。",
+      "registration": "以报名网站显示的场次和截止时间为准；北语考点另有 GRE 考试，本卡只列托福。",
+      "location": "北语考试中心（托福/GRE 考场），具体地址与入校要求见北语考点须知。",
+      "links": [
+        {"label": "报名入口", "url": "https://toefl.neea.cn/"},
+        {"label": "北语项目介绍", "url": "https://exam.blcu.edu.cn/info/1008/1001.htm"},
+        {"label": "托福/GRE 入校须知", "url": "https://exam.blcu.edu.cn/info/1006/1577.htm"}
+      ],
+      "source": "教育部教育考试院 · 北语考试中心"
+    },
+    {
+      "id": "jlpt",
+      "language": "日语",
+      "langCode": "ja",
+      "abbr": "JLPT",
+      "name": "日本语能力测试",
+      "status": "待官宣",
+      "tone": "wait",
+      "headline": "2027 年场次 · 时间待官宣",
+      "next": "2026 年 7 月 5 日、12 月 6 日两场均已结束。",
+      "schedule": "每年通常设 7 月、12 月两场；2027 年考试与报名安排尚未见官方公告。",
+      "registration": "通过教育部教育考试院日本语能力测试报名网站报名；2027 年报名时间待 NEEA 和北语考试中心通知。",
+      "location": "北语考试中心设考点（北京语言大学）。",
+      "links": [
+        {"label": "报名入口", "url": "https://jlpt-main.neea.cn/"},
+        {"label": "北语考点介绍", "url": "https://exam.blcu.edu.cn/info/1008/1082.htm"}
+      ],
+      "source": "教育部教育考试院 · 北语考试中心"
+    },
+    {
+      "id": "jtest",
+      "language": "日语",
+      "langCode": "ja",
+      "abbr": "J.TEST",
+      "name": "实用日本语鉴定考试",
+      "status": "报名已截止",
+      "tone": "done",
+      "headline": "第 190 回 · 2027-01-10 开考",
+      "next": "报名已于 2026-12-10 截止；准考证 2026-12-31 至 2027-01-08 下载。下一场第 191 回（3 月 14 日）报名时间待官宣。",
+      "schedule": "2027 年已公布六场：1 月 10 日、3 月 14 日、5 月 16 日、7 月 11 日、9 月 12 日、11 月 7 日。",
+      "registration": "报名与准考证下载均在 J.TEST 中国事务局官网；第 190 回报名已截止，第 191 回报名尚未开始。",
+      "location": "北语考试中心（北京语言大学国外考试中心，学院路 15 号）设考点。",
+      "links": [
+        {"label": "2027 年日程", "url": "https://www.j-test.com/htm/8552/index.html"},
+        {"label": "第 190 回报考通知", "url": "https://www.j-test.com/htm/6504/234617.html"},
+        {"label": "报名官网", "url": "https://www.j-test.com/"}
+      ],
+      "source": "J.TEST 中国事务局 · 北语考试中心"
+    },
+    {
+      "id": "oktest",
+      "language": "韩语",
+      "langCode": "ko",
+      "abbr": "OK-TEST",
+      "name": "职业韩国语能力考试",
+      "status": "本期已考",
+      "tone": "done",
+      "headline": "2026-11-22 北语场 · 已考",
+      "next": "2027 年考试与报名安排尚未公布。它是职业韩国语能力考试，不是 TOPIK。",
+      "schedule": "2026 年 11 月 22 日场已结束；成绩（证书）自 12 月 14 日起可领取，领取方式见上方信息板。",
+      "registration": "关注 OK-TEST 官网与北语考试中心后续通知；暂未见 2027 年安排。",
+      "location": "北语考试中心设考点（北京语言大学）。",
+      "links": [
+        {"label": "OK-TEST 官网", "url": "http://www.oktest.org.cn/"},
+        {"label": "北语考点介绍", "url": "https://exam.blcu.edu.cn/info/1008/1072.htm"}
+      ],
+      "source": "OK-TEST 官网 · 北语考试中心"
+    },
+    {
+      "id": "delf-dalf",
+      "language": "法语",
+      "langCode": "fr",
+      "abbr": "DELF / DALF",
+      "name": "法语学习文凭 / 高级法语文凭",
+      "status": "待官宣",
+      "tone": "wait",
+      "headline": "2027 年场次与报名 · 待官宣",
+      "next": "暂未见北语考试中心发布 2027 年考试计划。",
+      "schedule": "北语考点项目页列有 DELF/DALF（A1–C2 级别）；具体场次、费用与成绩发放以当年官方通知为准。",
+      "registration": "关注北语考试中心“考试日程”与法国文化教育官方渠道；页面未查到 2027 年报名时间。",
+      "location": "北语考试中心设考点（北京语言大学）。",
+      "links": [
+        {"label": "北语项目介绍", "url": "https://exam.blcu.edu.cn/info/1008/1216.htm"},
+        {"label": "北语考试日程", "url": "https://exam.blcu.edu.cn/ksrc.htm"}
+      ],
+      "source": "北语考试中心"
+    }
+  ]
+}

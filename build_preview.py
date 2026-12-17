@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """把 docs/*.md 编译成单文件预览页 preview/index.html（零依赖，可直接双击打开）。"""
 import io, os, re, html, base64, json
+from datetime import datetime
+from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOCS = [
@@ -30,6 +32,8 @@ HOME = """<section class="home">
 <p class="home-contact">想补充或纠错：<a href="mailto:2071928732@qq.com">2071928732@qq.com</a> ｜ QQ 207198732<br>或者直接在 <a href="https://github.com/daibademeizhi/BLCU-Guide">GitHub</a> 提 Issue / PR。</p>
 </div>
 </div>
+__FEED__
+__EXAMS__
 </section>"""
 
 # 意见箱后端：Web3Forms（https://web3forms.com）。把邮箱拿到的 Access Key 填进 WEB3FORMS_KEY 即可；
@@ -118,6 +122,223 @@ CAL_CSS = _read_cal("calendar.css")
 CAL_JS = _read_cal("calendar.js")
 _calpath = os.path.join(ROOT, "data", "calendar.json")
 CAL_DATA = io.open(_calpath, encoding="utf-8").read() if os.path.isfile(_calpath) else '{"semesters":[]}'
+
+# 首页校园信息板与语言考试速查：数据在 feed/ 下，构建时静态渲染。
+FEED_DIR = os.path.join(ROOT, "feed")
+FEED_CATEGORIES = [
+    ("考试", "exam"), ("住宿", "dorm"), ("教学", "academic"),
+    ("场馆", "venue"), ("餐饮", "food"), ("服务", "service"),
+]
+FEED_FIELDS = ("id", "published", "category", "tag", "scope", "title", "summary", "source", "url")
+EXAM_LANGS = [("en", "英语"), ("ja", "日语"), ("ko", "韩语"), ("fr", "法语")]
+EXAM_TONES = ("done", "open", "wait")
+EXAM_FIELDS = (
+    "id", "language", "langCode", "abbr", "name", "status", "tone",
+    "headline", "next", "schedule", "registration", "location", "source",
+)
+# 个别官方旧站或考试官网不支持 HTTPS，只对这些确切域名放行 HTTP。
+HTTP_ALLOWED_HOSTS = {"hqfw.blcu.edu.cn", "www.oktest.org.cn"}
+
+
+def _read_feed(name):
+    p = os.path.join(FEED_DIR, name)
+    return io.open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+
+
+def _load_json_feed(name):
+    path = os.path.join(FEED_DIR, name)
+    if not os.path.isfile(path):
+        raise SystemExit("缺少信息板数据 feed/%s" % name)
+    return json.load(io.open(path, encoding="utf-8"))
+
+
+def _check_checked_at(value, label):
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except (KeyError, TypeError, ValueError):
+        raise SystemExit("%s checkedAt 需为 YYYY-MM-DD" % label)
+
+
+def _check_feed_url(url, label):
+    parsed = urlparse(url)
+    if parsed.scheme == "https":
+        return
+    if parsed.scheme == "http" and parsed.netloc.lower() in HTTP_ALLOWED_HOSTS:
+        return
+    raise SystemExit("%s官方链接必须为 https://（仅后勤旧站与 OK-TEST 官网允许 http://）" % label)
+
+
+def _load_feed():
+    """读取并校验信息板数据，避免把日期错误、无来源或重复的条目发出去。"""
+    data = _load_json_feed("notices.json")
+    _check_checked_at(data.get("checkedAt"), "信息板")
+    items = data.get("items") or []
+    if not items:
+        raise SystemExit("信息板至少需要一条通知")
+    known_cats = [label for label, _ in FEED_CATEGORIES]
+    seen = set()
+    for n, item in enumerate(items, 1):
+        missing = [k for k in FEED_FIELDS if not str(item.get(k, "")).strip()]
+        if missing:
+            raise SystemExit("信息板第 %d 条缺少字段：%s" % (n, ", ".join(missing)))
+        if item["id"] in seen:
+            raise SystemExit("信息板 id 重复：%s" % item["id"])
+        seen.add(item["id"])
+        if not re.match(r"^[A-Za-z0-9_-]+$", item["id"]):
+            raise SystemExit("信息板 id 只能使用字母、数字、- 和 _：%s" % item["id"])
+        if item["category"] not in known_cats:
+            raise SystemExit("信息板第 %d 条类别不支持：%s" % (n, item["category"]))
+        try:
+            datetime.fromisoformat(item["published"])
+        except (TypeError, ValueError):
+            raise SystemExit("信息板第 %d 条 published 需为 ISO 8601 时间" % n)
+        _check_feed_url(item["url"], "信息板第 %d 条" % n)
+    return data
+
+
+def _load_exams():
+    """校验语言考试速查的数据；只允许官方链接、支持的语言代码与状态。"""
+    data = _load_json_feed("exams.json")
+    _check_checked_at(data.get("checkedAt"), "语言考试")
+    notes = data.get("notes") or []
+    if not notes or any(not str(note).strip() for note in notes):
+        raise SystemExit("语言考试至少需要一条非空说明")
+    exams = data.get("exams") or []
+    if not exams:
+        raise SystemExit("语言考试至少需要一条考试")
+    known_langs = {code: label for code, label in EXAM_LANGS}
+    seen = set()
+    for n, exam in enumerate(exams, 1):
+        missing = [k for k in EXAM_FIELDS if not str(exam.get(k, "")).strip()]
+        if missing:
+            raise SystemExit("语言考试第 %d 条缺少字段：%s" % (n, ", ".join(missing)))
+        if exam["id"] in seen:
+            raise SystemExit("语言考试 id 重复：%s" % exam["id"])
+        seen.add(exam["id"])
+        if not re.match(r"^[A-Za-z0-9_-]+$", exam["id"]):
+            raise SystemExit("语言考试 id 只能使用字母、数字、- 和 _：%s" % exam["id"])
+        if exam["langCode"] not in known_langs:
+            raise SystemExit("语言考试第 %d 条 langCode 不支持：%s" % (n, exam["langCode"]))
+        if exam["language"] != known_langs[exam["langCode"]]:
+            raise SystemExit("语言考试第 %d 条 language 与 langCode 不一致" % n)
+        if exam["tone"] not in EXAM_TONES:
+            raise SystemExit("语言考试第 %d 条 tone 不支持：%s" % (n, exam["tone"]))
+        links = exam.get("links") or []
+        if not links:
+            raise SystemExit("语言考试第 %d 条至少需要一个官方入口" % n)
+        for link in links:
+            if not str(link.get("label", "")).strip() or not str(link.get("url", "")).strip():
+                raise SystemExit("语言考试第 %d 条的入口缺少 label 或 url" % n)
+            _check_feed_url(link["url"], "语言考试第 %d 条" % n)
+    return data
+
+
+def render_feed():
+    data = _load_feed()
+    items = sorted(data["items"], key=lambda it: datetime.fromisoformat(it["published"]), reverse=True)
+    esc = lambda s: html.escape(str(s), quote=True)
+    present = [label for label, _ in FEED_CATEGORIES if any(it["category"] == label for it in items)]
+    tabs = ['<button class="feed-tab on" type="button" data-feed-filter="全部" aria-pressed="true">全部</button>']
+    for label in present:
+        tabs.append('<button class="feed-tab" type="button" data-feed-filter="%s" aria-pressed="false">%s</button>'
+                    % (esc(label), esc(label)))
+    cards = []
+    for it in items:
+        when = datetime.fromisoformat(it["published"])
+        item_id = esc(it["id"])
+        cards.append(
+            '<article class="feed-card" data-category="%s" data-id="%s">'
+            '<div class="feed-meta"><span class="feed-cat">%s</span><span class="feed-tag">%s</span>'
+            '<time class="feed-date" datetime="%s">%s</time></div>'
+            '<h3 id="feed-title-%s">%s</h3>'
+            '<p class="feed-scope">%s</p>'
+            '<p class="feed-summary">%s</p>'
+            '<div class="feed-foot"><span class="feed-source" title="官方来源"><span class="feed-origin">%s</span></span>'
+            '<a class="feed-link" href="%s" target="_blank" rel="noopener noreferrer" '
+            'aria-label="查看官方原文：%s（新窗口打开）">看原文 ↗</a></div>'
+            '</article>'
+            % (esc(it["category"]), item_id, esc(it["category"]), esc(it["tag"]),
+               esc(it["published"]), when.strftime("%Y.%m.%d"), item_id, esc(it["title"]),
+               esc(it["scope"]), esc(it["summary"]), esc(it["source"]), esc(it["url"]), esc(it["title"])))
+    checked = datetime.strptime(data["checkedAt"], "%Y-%m-%d").strftime("%Y.%m.%d")
+    return (
+        '<section class="feed" id="official-feed" aria-labelledby="feed-title">'
+        '<div class="feed-head"><div class="feed-heading">'
+        '<div class="feed-kicker">CAMPUS BOARD / 官方公开信息</div>'
+        '<h2 id="feed-title">校园信息板<span><b id="feed-count">%d</b> 条 · 新 → 旧</span></h2></div>'
+        '<div class="feed-tools"><div class="feed-tabs" role="group" aria-label="按信息类别筛选">%s</div>'
+        '<div class="feed-nav"><button class="feed-arrow feed-arrow-prev" type="button" aria-label="向左查看较新的信息" aria-controls="feed-track">←</button>'
+        '<button class="feed-arrow feed-arrow-next" type="button" aria-label="向右查看较早的信息" aria-controls="feed-track">→</button></div></div></div>'
+        '<div class="feed-viewport" tabindex="0" role="group" aria-label="校园信息卡片，可横向滚动；最左侧为最新">'
+        '<div class="feed-track" id="feed-track">%s</div></div>'
+        '<div class="feed-footline"><span>非官方整理 · 只链接官方原文 · 最近人工核对 %s，办理前以原文为准</span>'
+        '<span>发现过期或想补充？<a href="#suggest">去意见箱</a></span></div>'
+        '</section>'
+        % (len(items), "".join(tabs), "".join(cards), checked)
+    )
+
+
+def render_exams():
+    data = _load_exams()
+    exams = data["exams"]
+    esc = lambda s: html.escape(str(s), quote=True)
+    counts = {code: sum(1 for exam in exams if exam["langCode"] == code) for code, _ in EXAM_LANGS}
+    tabs = ['<button class="feed-tab exam-tab on" type="button" data-exam-filter="all" aria-pressed="true" aria-controls="exam-grid">全部 %d</button>' % len(exams)]
+    for code, label in EXAM_LANGS:
+        if counts[code]:
+            tabs.append('<button class="feed-tab exam-tab" type="button" data-exam-filter="%s" aria-pressed="false" aria-controls="exam-grid">%s %d</button>'
+                        % (esc(code), esc(label), counts[code]))
+    cards = []
+    for exam in exams:
+        exam_id = esc(exam["id"])
+        facts = "".join(
+            '<div><dt>%s</dt><dd>%s</dd></div>' % (label, esc(value))
+            for label, value in (
+                ("考试安排", exam["schedule"]),
+                ("报名", exam["registration"]),
+                ("考点", exam["location"]),
+            )
+        )
+        links = "".join(
+            '<a class="exam-link" href="%s" target="_blank" rel="noopener noreferrer" '
+            'aria-label="%s：%s（新窗口打开）">%s ↗</a>'
+            % (esc(link["url"]), esc(exam["name"]), esc(link["label"]), esc(link["label"]))
+            for link in exam["links"]
+        )
+        cards.append(
+            '<article class="exam-card" data-exam-lang="%s" data-exam-id="%s" aria-labelledby="exam-title-%s">'
+            '<div class="exam-top"><span class="exam-lang">%s</span>'
+            '<span class="exam-state exam-state-%s">%s</span></div>'
+            '<div class="exam-name"><h3 id="exam-title-%s">%s</h3><span class="exam-abbr">%s</span></div>'
+            '<p class="exam-headline">%s</p><p class="exam-next">%s</p>'
+            '<dl class="exam-facts">%s</dl>'
+            '<div class="exam-foot"><div class="exam-links">%s</div><span class="exam-source">%s</span></div>'
+            '</article>'
+            % (esc(exam["langCode"]), exam_id, exam_id, esc(exam["language"]), esc(exam["tone"]),
+               esc(exam["status"]), exam_id, esc(exam["name"]), esc(exam["abbr"]),
+               esc(exam["headline"]), esc(exam["next"]), facts, links, esc(exam["source"]))
+        )
+    notes = "".join("<p>%s</p>" % esc(note) for note in data["notes"])
+    checked = datetime.strptime(data["checkedAt"], "%Y-%m-%d").strftime("%Y.%m.%d")
+    return (
+        '<section class="exams" id="language-exams" aria-labelledby="exams-title">'
+        '<div class="exams-head"><div class="exams-heading">'
+        '<div class="feed-kicker">LANGUAGE EXAMS / 北语设考点</div>'
+        '<h2 id="exams-title">语言考试速查<span><b id="exam-count" aria-live="polite">%d</b> 类 · 北语设考点</span></h2></div>'
+        '<div class="exam-tabs" role="group" aria-label="按考试语言筛选">%s</div></div>'
+        '<div class="exams-notes">%s</div>'
+        '<div class="exam-grid" id="exam-grid">%s</div>'
+        '<div class="feed-footline exam-footline"><span>只列官方已核实信息 · 最近人工核对 %s，未官宣的日期不预估 · 报名与入校要求以官网为准</span>'
+        '<span><a href="https://exam.blcu.edu.cn/ksrc.htm" target="_blank" rel="noopener noreferrer">北语考试中心日程 ↗</a></span></div>'
+        '</section>'
+        % (len(exams), "".join(tabs), notes, "".join(cards), checked)
+    )
+
+
+FEED_HTML = render_feed()
+EXAM_HTML = render_exams()
+FEED_CSS = _read_feed("feed.css")
+FEED_JS = _read_feed("feed.js")
 
 TODO_RE = re.compile(r"【待填[：:][^】]*】|【待填】")
 
@@ -342,7 +563,7 @@ total = sum(len(ch["items"]) for d in docs for ch in d["chapters"])
 todo_items = sum(1 for d in docs for ch in d["chapters"] for it in ch["items"] if TODO_RE.search(it["html"]))
 pct = round((total - todo_items) / total * 100) if total else 0
 
-toc, main = [], [HOME, CAL_HTML, GAME_HTML]
+toc, main = [], [HOME.replace("__FEED__", FEED_HTML).replace("__EXAMS__", EXAM_HTML), CAL_HTML, GAME_HTML]
 for d in docs:
     dnum = {"01": "一", "02": "二", "03": "三", "04": "四", "05": "五"}[d["code"]]
     toc.append('<div class="toc-part"><a class="toc-part-link" href="#p%s"><span>%s</span>%s</a>' % (d["code"], dnum, d["cn"]))
@@ -660,7 +881,7 @@ HTML = """<!doctype html>
 </html>"""
 
 GAME_DATA = json.dumps(_game_data(), ensure_ascii=False, separators=(",", ":"))
-out = HTML.replace("__CSS__", CSS + "\n" + GAME_CSS + "\n" + CAL_CSS).replace("__JS__", JS).replace("__TOC__", "".join(toc)) \
+out = HTML.replace("__CSS__", CSS + "\n" + FEED_CSS + "\n" + GAME_CSS + "\n" + CAL_CSS).replace("__JS__", FEED_JS + "\n" + JS).replace("__TOC__", "".join(toc)) \
           .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__WEB3FORMS_KEY__", WEB3FORMS_KEY).replace("__TOTAL__", str(total)) \
           .replace("__PCT__", str(pct)).replace("__GAME_JS__", GAME_JS).replace("__GAME_DATA__", GAME_DATA) \
           .replace("__CAL_JS__", CAL_JS).replace("__CAL_DATA__", CAL_DATA)

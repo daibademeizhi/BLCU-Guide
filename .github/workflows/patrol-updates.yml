@@ -1,0 +1,59 @@
+name: 每周官网巡检（只提醒）
+
+on:
+  schedule:
+    # 每周一 02:43 UTC（北京时间 10:43）检查考试与后勤官网
+    - cron: '43 2 * * 1'
+  workflow_dispatch: {}
+  push:
+    paths:
+      - 'scripts/patrol_updates.py'
+      - '.github/workflows/patrol-updates.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: patrol-updates
+  cancel-in-progress: false
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装 requests
+        run: pip install requests
+
+      - name: 巡检官网公开列表
+        run: python scripts/patrol_updates.py --report patrol-report.md
+
+      - name: 有更新或来源异常时开 Issue
+        if: ${{ hashFiles('patrol-report.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "官网巡检 · $(date -u +%F)" \
+            --body-file patrol-report.md
+
+      - name: 有变化才提交巡检状态
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed/patrol-state.json
+          if git diff --cached --quiet; then
+            echo "巡检状态没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 更新每周巡检状态"
+          git push

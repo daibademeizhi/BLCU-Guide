@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T19:40:55+08:00",
+  "note": "每周巡检只记录已见过的官网条目；不包含未确认的新条目摘要。",
+  "seen": {
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/11eaa9e8-7a35-4638-93f1-b33600bc4b77": {
+      "title": "关于教学区停电的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/1a2b6d89-6e51-495d-8efe-b40a00b669e0": {
+      "title": "关于学2、10、12、13、15楼夜间断电的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/39a8fb14-7727-45b8-bccf-b41f01116692": {
+      "title": "关于全校范围停电检修的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/4b87b7e9-f52c-43f0-878d-b51200aff808": {
+      "title": "关于新浴室试运行的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/4bcf86d9-9286-42e7-be84-b4fd00bbb5d8": {
+      "title": "关于新锅炉房启用试供暖的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/7253baa0-6ba2-4786-9f50-b4e4008f54ee": {
+      "title": "关于学9楼北侧区域封闭施工的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/bd978c7d-da72-44ff-b88f-b4e9010e3232": {
+      "title": "关于暖气上水试压的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/c624d60c-518e-4e2c-96f4-b4de010e34a6": {
+      "title": "关于学10楼地下室部分区域施工的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/c91aad67-f12b-4c46-977d-b5150090dd8e": {
+      "title": "关于西浴室延期使用的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/db0151d8-b73c-4fde-b6e9-b3e200c61d62": {
+      "title": "关于直饮水服务政策调整的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/e2b7b784-08db-4a2d-9a00-b43601099684": {
+      "title": "关于校内停水的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/f21d08a6-f1e6-4eb5-8d6b-b5220101f8ed": {
+      "title": "关于本科生宿舍夜间不断电的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/fb84acf9-feec-4e50-aa0a-b3e200c5d2a7": {
+      "title": "关于学10楼洗衣房在寒假期间更换服务模式的通知",
+      "source": "后勤服务集团",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/12134/169845.html": {
+      "title": "OK-TEST考试申请流程",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/233917.html": {
+      "title": "第31届职业韩国语能力考试公告",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234104.html": {
+      "title": "关于公告第31届考试成绩及领取证书及成绩单的通知",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234127.html": {
+      "title": "第32届职业韩国语能力考试公告",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234247.html": {
+      "title": "关于公告第32届考试成绩及领取证书及成绩单的通知",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234260.html": {
+      "title": "第33届职业韩国语能力考试公告",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234350.html": {
+      "title": "关于公告第33届考试成绩及领取证书及成绩单的通知",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234370.html": {
+      "title": "2026年职业韩国语能力考试计划",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234371.html": {
+      "title": "第34届职业韩国语能力考试公告",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234433.html": {
+      "title": "关于公告第34届考试成绩及领取证书及成绩单的通知",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234440.html": {
+      "title": "第35届职业韩国语能力考试公告",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2306/117-1.htm": {
+      "title": "全国大学日语四六级考试、全国大学俄语四六级考试新版考试大纲将于2024年启用",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2308/131-1.htm": {
+      "title": "2023年上半年全国大学英语四、六级考试（CET） 成绩查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2309/7-1.htm": {
+      "title": "2023年下半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2402/94-1.htm": {
+      "title": "2023年下半年全国大学英语四、六级考试（CET）成绩 查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2403/75-1.htm": {
+      "title": "2024年上半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2408/20-1.htm": {
+      "title": "2024年上半年全国大学英语四、六级考试（CET） 成绩查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2409/8-1.htm": {
+      "title": "2024年下半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2502/32-1.htm": {
+      "title": "2024年下半年全国大学英语四、六级考试（CET） 成绩查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2503/19-1.htm": {
+      "title": "2025年上半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2508/12-1.htm": {
+      "title": "2025年上半年全国大学英语四、六级考试（CET） 成绩查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2509/26-1.htm": {
+      "title": "2025年下半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2602/55-1.htm": {
+      "title": "2025年下半年全国大学英语四、六级考试（CET） 成绩查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2603/2-1.htm": {
+      "title": "2026年上半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2608/6-1.htm": {
+      "title": "2026年上半年全国大学英语四、六级考试（CET） 成绩查询有关安排",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://cet.neea.edu.cn/html1/report/2609/1-1.htm": {
+      "title": "2026年下半年全国大学英语四、六级考试报名工作启动",
+      "source": "中国教育考试网 · CET",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1257.htm": {
+      "title": "北语参加汉语考试2018年全国考务工作年会",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1261.htm": {
+      "title": "北语雅思考量位列2017年全国各考点第二",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1276.htm": {
+      "title": "北语与英国文化教育协会顺利主办雅思送考上门工作",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1278.htm": {
+      "title": "2018年北语在校生雅思考试成绩位列全国94个考点第一",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1355.htm": {
+      "title": "2024年9月PETS考试考生提示",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1356.htm": {
+      "title": "2025年上半年全国英语等级考试北京考点网上报名考试通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1358.htm": {
+      "title": "2025年4月12日托福网考如期举行",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1359.htm": {
+      "title": "2025年下半年全国英语等级考试北京考点网上报名考试通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1487.htm": {
+      "title": "7月6日JLPT考试考生入校须知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1607.htm": {
+      "title": "12月7日日语能力测试（JLPT）考试北京语言大学考点 考生须知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1637.htm": {
+      "title": "2026年上半年全国英语等级考试 北京考点网上报名考试通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1697.htm": {
+      "title": "关于领取2026年5月10日J-TEST第186回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1727.htm": {
+      "title": "7月5日日本语能力测试（JLPT）考试北京语言大学考点 考生须知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1737.htm": {
+      "title": "2026年下半年全国英语等级考试 北京考点网上报名考试通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1777.htm": {
+      "title": "关于领取2026年7月12日J-TEST第187回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1817.htm": {
+      "title": "12月6日日本语能力测试（JLPT）考试北京语言大学考点 考生须知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1847.htm": {
+      "title": "关于领取2026年11月22日OK-TEST考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1007/1857.htm": {
+      "title": "关于领取2026年11月1日J-TEST第189回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1237.htm": {
+      "title": "2016年7月至12月考试日程表",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1238.htm": {
+      "title": "2017年1月-6月考试项目日程表",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1275.htm": {
+      "title": "2017年7月-12月考试项目日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1282.htm": {
+      "title": "2018年7月-12月考试项目日程表",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1345.htm": {
+      "title": "2019年1月-12月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1354.htm": {
+      "title": "2020年1月-12月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1360.htm": {
+      "title": "2021年1月-12月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1361.htm": {
+      "title": "2022年1月-12月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1362.htm": {
+      "title": "2023年1月-12月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1363.htm": {
+      "title": "2024年1月-12月托福-GRE考试计划",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1364.htm": {
+      "title": "2024年1月-6月雅思纸笔考试和机考考...",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1365.htm": {
+      "title": "2024年1月-6月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1366.htm": {
+      "title": "2024年7月-12月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1368.htm": {
+      "title": "北语考试中心2025年1月-3月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1010/1497.htm": {
+      "title": "北语考试中心2025年4月-9月考试日程",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1547.htm": {
+      "title": "关于领取2025年7月13日J-TEST第181回 考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1557.htm": {
+      "title": "关于领取2025年7月6日 JLPT考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1567.htm": {
+      "title": "关于领取2025年9月7日J-TEST第182回 考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1617.htm": {
+      "title": "关于领取2025年11月23日OK-TEST考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1627.htm": {
+      "title": "关于领取2025年11月2日J-TEST第183回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1657.htm": {
+      "title": "关于领取2026年1月11日J-TEST第184回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1667.htm": {
+      "title": "关于领取2025年12月7日 JLPT考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1677.htm": {
+      "title": "关于领取2026年3月8日J-TEST第185回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1687.htm": {
+      "title": "关于领取2026年5月10日J-TEST第186回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1707.htm": {
+      "title": "关于领取2026年5月31日OK-TEST考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1767.htm": {
+      "title": "关于领取2026年7月12日J-TEST第187回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1787.htm": {
+      "title": "关于领取2026年7月5日 JLPT考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1797.htm": {
+      "title": "关于领取2026年9月6日J-TEST第188回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1827.htm": {
+      "title": "关于领取2026年11月22日OK-TEST考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://exam.blcu.edu.cn/info/1011/1837.htm": {
+      "title": "关于领取2026年11月1日J-TEST第189回考试成绩（证书）通知",
+      "source": "北语考试中心",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234604.html": {
+      "title": "第188回成绩资料PDF版下载通知",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234607.html": {
+      "title": "第189回准考证下载系统已开通",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234608.html": {
+      "title": "第188回成绩资料申请邮寄或领取方式",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234610.html": {
+      "title": "第189回正解及听力音频公布",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234617.html": {
+      "title": "【报名时间】关于2027年1月份第190回报名的通知",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234622.html": {
+      "title": "第189回考试成绩公布",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234624.html": {
+      "title": "1月份第190回报名系统已开通",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234626.html": {
+      "title": "第189回成绩资料PDF版下载通知",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/6504/234691.html": {
+      "title": "第189回成绩资料申请邮寄或领取方式",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/8552/234292.html": {
+      "title": "第195回考试：2027年11月7日",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/8552/234293.html": {
+      "title": "第194回考试：2027年9月12日",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/8552/234294.html": {
+      "title": "第193回考试：2027年7月11日",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/8552/234295.html": {
+      "title": "第192回考试：2027年5月16日",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/8552/234296.html": {
+      "title": "第191回考试：2027年3月14日",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    },
+    "https://www.j-test.com/htm/8552/234297.html": {
+      "title": "第190回考试：2027年1月10日",
+      "source": "J.TEST 中国事务局",
+      "firstSeen": "2026-12-17"
+    }
+  }
+}
