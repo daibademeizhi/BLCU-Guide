@@ -10,7 +10,23 @@
     </div>
   </div>
   <div class="cal-now" id="calNow"></div>
-  <div class="cal-next" id="calNext"></div>
-  <div class="cal-weeks" id="calWeeks"></div>
+  <div class="cal-body">
+    <div class="cal-main">
+      <div class="cal-mnav">
+        <button type="button" id="calPrev" aria-label="上个月">‹</button>
+        <div class="cal-mtitle" id="calTitle"></div>
+        <button type="button" id="calNextM" aria-label="下个月">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="cal-side" id="calSide"></div>
+  </div>
+  <div class="cal-legend">
+    <span class="cal-lg"><i class="k-school"></i>开学 / 报到</span>
+    <span class="cal-lg"><i class="k-holiday"></i>放假</span>
+    <span class="cal-lg"><i class="k-practice"></i>实践周</span>
+    <span class="cal-lg"><i class="k-activity"></i>活动</span>
+    <span class="cal-lg"><i class="k-other"></i>节日 / 其他</span>
+  </div>
   <p class="cal-foot" id="calFoot"></p>
 </section>
