@@ -6,3 +6,7 @@ desktop.ini
 北语生存指南-预览.html
 *.docx
 __pycache__/
+
+# 临时抓取/调试文件
+_tmp*/
+.agents/
