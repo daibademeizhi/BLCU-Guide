@@ -15,6 +15,23 @@
   var nextBtn = document.getElementById('calNextM');
   var todayBtn = document.getElementById('calToday');
   var WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var HIDDEN_KEY = 'blcuCalHiddenKinds';
+  var hidden = {};
+  try {
+    var savedHidden = window.localStorage && window.localStorage.getItem(HIDDEN_KEY);
+    if (savedHidden) {
+      var arr = JSON.parse(savedHidden);
+      if (Array.isArray(arr)) arr.forEach(function (k) { if (typeof k === 'string') hidden[k] = true; });
+    }
+  } catch (e) {}
+  function saveHidden() {
+    try {
+      var ks = [];
+      for (var k in hidden) if (hidden[k]) ks.push(k);
+      window.localStorage.setItem(HIDDEN_KEY, JSON.stringify(ks));
+    } catch (e) {}
+  }
+  function visible(e) { return !hidden[e.kind]; }
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -109,7 +126,7 @@
         var iso = isoOf(date);
         var inThisMonth = date.getMonth() === viewM;
         var inSem = iso >= s.start && iso <= s.end;
-        var evs = (s.events || []).filter(function (e) { return e.date <= iso && e.end >= iso; });
+        var evs = (s.events || []).filter(function (e) { return visible(e) && e.date <= iso && e.end >= iso; });
         var hasHol = evs.some(function (e) { return e.kind === 'holiday'; });
         var cls = 'cal-day';
         if (!inThisMonth) cls += ' out';
@@ -132,7 +149,7 @@
     sideEl.textContent = '';
     var card = el('div', 'cal-card');
     card.appendChild(el('h4', null, '这个月的安排'));
-    var list = (s.events || []).filter(function (e) { return e.date <= monthEndIso && e.end >= monthStartIso; });
+    var list = (s.events || []).filter(function (e) { return visible(e) && e.date <= monthEndIso && e.end >= monthStartIso; });
     if (!list.length) card.appendChild(el('p', 'cal-empty-side', '这个月没有特殊安排，照常过日子。'));
     list.forEach(function (e) {
       var li = el('div', 'cal-li');
@@ -152,7 +169,7 @@
     sideEl.appendChild(card);
     var card2 = el('div', 'cal-card');
     card2.appendChild(el('h4', null, '怎么看这张表'));
-    card2.appendChild(el('p', 'cal-empty-side', '一格里是一天；左边一列是第几周。今天有黑框，当前周是橙色。带颜色的条是当天的事，鼠标停在上面能看到完整日期。'));
+    card2.appendChild(el('p', 'cal-empty-side', '一格里是一天；左边一列是第几周。今天有黑框，当前周是橙色。带颜色的条是当天的事，鼠标停在上面能看到完整日期。点下面的图例可以隐藏或显示某一类，只记在这台设备的浏览器里。'));
     sideEl.appendChild(card2);
   }
 
@@ -183,9 +200,9 @@
       nowBox.appendChild(el('span', 'cal-now-sub', s.name + ' · ' + fmtRange(s.start, s.end)));
     }
     if (inThis) {
-      var act = (s.events || []).filter(function (e) { return e.kind === 'holiday' && inRange(t, e.date, e.end); })[0];
+      var act = (s.events || []).filter(function (e) { return visible(e) && e.kind === 'holiday' && inRange(t, e.date, e.end); })[0];
       if (act) nowBox.appendChild(el('span', 'cal-pill hol', '正在放假：' + act.title));
-      var upcoming = (s.events || []).filter(function (e) { return parse(e.end) >= t; });
+      var upcoming = (s.events || []).filter(function (e) { return visible(e) && parse(e.end) >= t; });
       if (upcoming.length) {
         var e0 = upcoming[0];
         var txt;
@@ -235,6 +252,27 @@
     setViewFromIdx(clampMonth(s, monthIdx(TODAY)));
     render();
   });
+
+  var legendEl = document.getElementById('calLegend');
+  var legendBtns = legendEl ? legendEl.querySelectorAll('button[data-kind]') : [];
+  function syncLegend() {
+    for (var i = 0; i < legendBtns.length; i++) {
+      var k = legendBtns[i].getAttribute('data-kind');
+      var off = !!hidden[k];
+      legendBtns[i].classList.toggle('off', off);
+      legendBtns[i].setAttribute('aria-pressed', off ? 'false' : 'true');
+    }
+  }
+  for (var li = 0; li < legendBtns.length; li++) {
+    legendBtns[li].addEventListener('click', function () {
+      var k = this.getAttribute('data-kind');
+      if (hidden[k]) delete hidden[k]; else hidden[k] = true;
+      saveHidden();
+      syncLegend();
+      render();
+    });
+  }
+  syncLegend();
 
   setViewFromIdx(clampMonth(byId(sel.value), monthIdx(TODAY)));
   render();

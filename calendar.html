@@ -21,14 +21,15 @@
     </div>
     <div class="cal-side" id="calSide"></div>
   </div>
-  <div class="cal-legend">
-    <span class="cal-lg"><i class="k-school"></i>开学 / 报到</span>
-    <span class="cal-lg"><i class="k-holiday"></i>放假</span>
-    <span class="cal-lg"><i class="k-practice"></i>实践周</span>
-    <span class="cal-lg"><i class="k-activity"></i>活动</span>
-    <span class="cal-lg"><i class="k-exam"></i>考试</span>
-    <span class="cal-lg"><i class="k-notice"></i>学校通知</span>
-    <span class="cal-lg"><i class="k-other"></i>节日 / 其他</span>
+  <div class="cal-legend" id="calLegend" role="group" aria-label="点一下显示或隐藏哪一类">
+    <button type="button" class="cal-lg" data-kind="school" aria-pressed="true"><i class="k-school"></i>开学 / 报到</button>
+    <button type="button" class="cal-lg" data-kind="holiday" aria-pressed="true"><i class="k-holiday"></i>放假</button>
+    <button type="button" class="cal-lg" data-kind="practice" aria-pressed="true"><i class="k-practice"></i>实践周</button>
+    <button type="button" class="cal-lg" data-kind="activity" aria-pressed="true"><i class="k-activity"></i>活动</button>
+    <button type="button" class="cal-lg" data-kind="exam" aria-pressed="true"><i class="k-exam"></i>考试</button>
+    <button type="button" class="cal-lg" data-kind="notice" aria-pressed="true"><i class="k-notice"></i>学校通知</button>
+    <button type="button" class="cal-lg" data-kind="other" aria-pressed="true"><i class="k-other"></i>节日 / 其他</button>
+    <span class="cal-lg-tip">点一下图例，就能隐藏或显示这一类</span>
   </div>
   <p class="cal-foot" id="calFoot"></p>
 </section>
