@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-19",
+  "note": "从首页校园信息板（feed/notices.json）和语言考试速查（feed/exams.json）整理出的日期，构建时并入校历。每条的 feed + id 对应原信息条目；原条目删除或改名后，日历事件自动撤下。",
+  "events": [
+    {"feed": "notice", "id": "jwc-2026-fall-teaching-schedule", "date": "2026-12-12", "end": "2026-12-26", "title": "期末课堂教学质量评估", "kind": "notice"},
+    {"feed": "notice", "id": "jwc-2026-fall-teaching-schedule", "date": "2026-12-28", "end": "2026-12-31", "title": "本科生期末考试（2026 秋）", "kind": "exam"},
+    {"feed": "notice", "id": "jwc-2026-fall-teaching-schedule", "date": "2027-01-04", "end": "2027-01-08", "title": "本科生期末考试（2026 秋）", "kind": "exam"},
+    {"feed": "notice", "id": "hqfw-undergrad-dorm-power-dec19", "date": "2026-12-19", "end": "2026-12-19", "title": "本科生宿舍夜间不断电（期末备考，12.19 起）", "kind": "notice"},
+    {"feed": "notice", "id": "yjsy-2027-postgrad-exam-site", "date": "2026-12-18", "end": "2026-12-18", "title": "2027 研考北语考点 · 查看考场及座位", "kind": "exam"},
+    {"feed": "notice", "id": "yjsy-2027-postgrad-exam-site", "date": "2026-12-19", "end": "2026-12-20", "title": "2027 研考初试（北语考点 · 教五楼）", "kind": "exam"},
+    {"feed": "notice", "id": "exam-jtest-189-pickup", "date": "2026-12-14", "end": "2026-12-14", "title": "J.TEST 第 189 回成绩（证书）可领取", "kind": "exam"},
+    {"feed": "notice", "id": "exam-oktest-2026-11-pickup", "date": "2026-12-14", "end": "2026-12-14", "title": "OK-TEST 11 月场成绩（证书）可领取", "kind": "exam"},
+    {"feed": "exam", "id": "cet", "date": "2026-11-21", "end": "2026-11-22", "title": "CET 四六级口试", "kind": "exam"},
+    {"feed": "exam", "id": "cet", "date": "2026-12-12", "end": "2026-12-12", "title": "CET-4 / CET-6 笔试（四级 9:00，六级 15:00）", "kind": "exam", "url": "https://cet.neea.edu.cn/html1/report/2609/1-1.htm"},
+    {"feed": "exam", "id": "jlpt", "date": "2026-07-05", "end": "2026-07-05", "title": "JLPT 日本语能力测试（7 月场）", "kind": "exam"},
+    {"feed": "exam", "id": "jlpt", "date": "2026-12-06", "end": "2026-12-06", "title": "JLPT 日本语能力测试（12 月场）", "kind": "exam"},
+    {"feed": "exam", "id": "jtest", "date": "2026-12-10", "end": "2026-12-10", "title": "J.TEST 第 190 回报名截止", "kind": "exam"},
+    {"feed": "exam", "id": "jtest", "date": "2026-12-31", "end": "2027-01-08", "title": "J.TEST 第 190 回准考证下载", "kind": "exam", "url": "https://www.j-test.com/htm/6504/234617.html"},
+    {"feed": "exam", "id": "jtest", "date": "2027-01-10", "end": "2027-01-10", "title": "J.TEST 第 190 回考试", "kind": "exam", "url": "https://www.j-test.com/htm/6504/234617.html"},
+    {"feed": "exam", "id": "jtest", "date": "2027-03-14", "end": "2027-03-14", "title": "J.TEST 考试（2027 年 3 月场）", "kind": "exam", "url": "https://www.j-test.com/htm/8552/index.html"},
+    {"feed": "exam", "id": "jtest", "date": "2027-05-16", "end": "2027-05-16", "title": "J.TEST 考试（2027 年 5 月场）", "kind": "exam", "url": "https://www.j-test.com/htm/8552/index.html"},
+    {"feed": "exam", "id": "jtest", "date": "2027-07-11", "end": "2027-07-11", "title": "J.TEST 考试（2027 年 7 月场）", "kind": "exam", "url": "https://www.j-test.com/htm/8552/index.html"},
+    {"feed": "exam", "id": "jtest", "date": "2027-09-12", "end": "2027-09-12", "title": "J.TEST 考试（2027 年 9 月场）", "kind": "exam", "url": "https://www.j-test.com/htm/8552/index.html"},
+    {"feed": "exam", "id": "jtest", "date": "2027-11-07", "end": "2027-11-07", "title": "J.TEST 考试（2027 年 11 月场）", "kind": "exam", "url": "https://www.j-test.com/htm/8552/index.html"},
+    {"feed": "exam", "id": "oktest", "date": "2026-11-22", "end": "2026-11-22", "title": "OK-TEST 北语场考试", "kind": "exam"},
+    {"feed": "exam", "id": "oktest", "date": "2026-12-14", "end": "2026-12-14", "title": "OK-TEST 11 月场成绩（证书）可领取", "kind": "exam"}
+  ]
+}

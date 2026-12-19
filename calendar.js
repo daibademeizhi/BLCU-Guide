@@ -119,7 +119,8 @@
         var cell = el('div', cls);
         cell.appendChild(el('div', 'cal-dnum', String(date.getDate())));
         evs.forEach(function (e) {
-          var chip = el('span', 'cal-dev k-' + e.kind, shortTitle(e.title));
+          var chip = el(e.url ? 'a' : 'span', 'cal-dev k-' + e.kind, shortTitle(e.title));
+          if (e.url) { chip.href = e.url; chip.target = '_blank'; chip.rel = 'noopener noreferrer'; }
           chip.title = fmtRange(e.date, e.end) + ' ' + e.title;
           cell.appendChild(chip);
         });
@@ -138,7 +139,13 @@
       li.appendChild(el('i', null, fmtRange(e.date, e.end)));
       var b = el('b', null);
       b.appendChild(el('span', 'kdot k-' + e.kind));
-      b.appendChild(document.createTextNode(e.title));
+      if (e.url) {
+        var a = el('a', null, e.title);
+        a.href = e.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        b.appendChild(a);
+      } else {
+        b.appendChild(document.createTextNode(e.title));
+      }
       li.appendChild(b);
       card.appendChild(li);
     });
@@ -204,7 +211,7 @@
     a.href = DATA.source || 'https://www.blcu.edu.cn/byxl.htm';
     a.target = '_blank'; a.rel = 'noopener';
     foot.appendChild(a);
-    foot.appendChild(document.createTextNode(' · 更新于 ' + (DATA.updated || '未知') + ' · 按打开页面的日期自动定位当前学期；学校临时调整的，以学校通知为准。'));
+    foot.appendChild(document.createTextNode(' · 考试与校园通知的日期综合自首页「校园信息板」和「语言考试速查」，点带下划线的条目看官方原文 · 更新于 ' + (DATA.updated || '未知') + ' · 按打开页面的日期自动定位当前学期；学校临时调整的，以学校通知为准。'));
   }
 
   sel.addEventListener('change', function () {

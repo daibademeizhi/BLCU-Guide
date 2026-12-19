@@ -233,6 +233,92 @@ def _load_exams():
     return data
 
 
+CAL_FEED_KINDS = ("exam", "notice")
+
+
+def _parse_ymd(value, label):
+    try:
+        return datetime.strptime(str(value), "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        raise SystemExit("%s 需为 YYYY-MM-DD" % label)
+
+
+def _calendar_json():
+    """校历数据 + feed 中带日期的信息（data/feed_events.json），合并后输出给日历页。"""
+    cal = _load_json_file(os.path.join(ROOT, "data", "calendar.json"), {"semesters": []})
+    ev_path = os.path.join(ROOT, "data", "feed_events.json")
+    if not os.path.isfile(ev_path):
+        return json.dumps(cal, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    mapping = _load_json_file(ev_path, {"events": []})
+    feeds = {"notice": _load_feed(), "exam": _load_exams()}
+    notices = {it["id"]: it for it in feeds["notice"]["items"]}
+    exams = {ex["id"]: ex for ex in feeds["exam"]["exams"]}
+    placed = set()
+    outside = []
+    for n, ev in enumerate(mapping.get("events") or [], 1):
+        label = "data/feed_events.json 第 %d 条" % n
+        feed = ev.get("feed")
+        if feed not in ("notice", "exam"):
+            raise SystemExit(label + " feed 只能是 notice 或 exam")
+        ref_id = ev.get("id")
+        source = notices.get(ref_id) if feed == "notice" else exams.get(ref_id)
+        if source is None:
+            # 原信息条目已经撤下（过期/改名），日历事件也跟着撤下
+            continue
+        d = _parse_ymd(ev.get("date"), label + " date")
+        e = _parse_ymd(ev.get("end", ev.get("date")), label + " end")
+        if e < d:
+            raise SystemExit(label + " end 不能早于 date")
+        title = str(ev.get("title", "")).strip()
+        if not title:
+            raise SystemExit(label + " 缺少 title")
+        kind = ev.get("kind")
+        if kind not in CAL_FEED_KINDS:
+            raise SystemExit(label + " kind 只能是 exam 或 notice")
+        url = ev.get("url")
+        if url:
+            _check_feed_url(url, label)
+        elif feed == "notice":
+            url = source.get("url")
+        else:
+            links = source.get("links") or []
+            url = links[0]["url"] if links else ""
+        date_s, end_s = d.isoformat(), e.isoformat()
+        key = (date_s, end_s, title)
+        if key in placed:
+            continue
+        target = None
+        for sem in cal.get("semesters", []):
+            if str(sem.get("start", "")) <= date_s <= str(sem.get("end", "")):
+                target = sem
+                break
+        if target is None:
+            outside.append(date_s + " " + title)
+            continue
+        existing = target.setdefault("events", [])
+        if any(x.get("date") == date_s and x.get("end") == end_s and x.get("title") == title for x in existing):
+            placed.add(key)
+            continue
+        item = {"date": date_s, "end": end_s, "title": title, "kind": kind}
+        if url:
+            item["url"] = url
+        if ev.get("week"):
+            item["week"] = ev["week"]
+        existing.append(item)
+        existing.sort(key=lambda x: (x.get("date", ""), x.get("end", "")))
+        placed.add(key)
+    if outside:
+        print("calendar: %d 个 feed 日期不在已发布校历的学期范围内，暂不显示（新校历出来后自动补上）：%s"
+              % (len(outside), "；".join(outside)))
+    return json.dumps(cal, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def _load_json_file(path, default):
+    if not os.path.isfile(path):
+        return default
+    return json.load(io.open(path, encoding="utf-8"))
+
+
 def render_feed():
     data = _load_feed()
     items = sorted(data["items"], key=lambda it: datetime.fromisoformat(it["published"]), reverse=True)
@@ -900,6 +986,7 @@ HTML = """<!doctype html>
 </html>"""
 
 GAME_DATA = json.dumps(_game_data(), ensure_ascii=False, separators=(",", ":"))
+CAL_DATA = _calendar_json()
 out = HTML.replace("__CSS__", CSS + "\n" + FEED_CSS + "\n" + GAME_CSS + "\n" + CAL_CSS).replace("__JS__", FEED_JS + "\n" + JS).replace("__TOC__", "".join(toc)) \
           .replace("__MAIN__", "".join(main)).replace("__SUGGEST__", SUGGEST_HTML).replace("__LOGO__", "data:image/png;base64,"+_logo()).replace("__SUGGEST_ENDPOINT__", SUGGEST_ENDPOINT).replace("__WEB3FORMS_KEY__", WEB3FORMS_KEY).replace("__TOTAL__", str(total)) \
           .replace("__PCT__", str(pct)).replace("__GAME_JS__", GAME_JS).replace("__GAME_DATA__", GAME_DATA) \

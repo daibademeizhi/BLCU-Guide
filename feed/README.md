@@ -60,3 +60,12 @@ python scripts/patrol_updates.py --report patrol-report.md
 - `exams[]`：`id`、`language`、`langCode`（`en` / `ja` / `ko` / `fr`）、`abbr`、`name`、`status`、`tone`（`done` 已考/截止、`open` 可查场次、`wait` 待官宣）、`headline`、`next`、`schedule`、`registration`、`location`、`source`，以及 `links[]`（`label`、`url`）。
 - 官网没有公布的日期不要“预计”；只写已官宣的日期，并明确标注“待官宣”。考试结束或新通知发布后，及时更新 `status` / `headline` / `next`。
 - 不使用第三方日期估算代替官网；北语考点的项目介绍页可能较旧，只用来证明“设点”，具体安排仍以当年官方公告为准。
+
+## 日历同步
+
+首页校历会把信息板与考试速查里能落到某一天（或某几天）的安排，一起标到对应日期上。
+
+- 事件写在 `data/feed_events.json`，每条用 `feed`（`notice` 或 `exam`）+ `id` 指向 `feed/notices.json` 或 `feed/exams.json` 里的原条目，再写 `date`、`end`（同一天可省略）、`title`、`kind`（`exam` 考试 / `notice` 学校通知），需要时加 `url` 指向更具体的原文。
+- `build_preview.py` 构建时把 `data/calendar.json` 和 `data/feed_events.json` 合并，去重后塞进日历数据里。原条目删除或 id 改名后，对应日历事件在下次构建时自动消失；日期不在已发布校历学期范围内的，先跳过并打印提示，等新学期校历出来后自动补上。
+- 改了 `notices.json` / `exams.json` 里的日期后，记得同步检查 `data/feed_events.json` 里对应事件有没有过时。
+- 没有具体日期、只有“全年多场”“待官宣”“工作日领取”的考试和通知，不进日历，只留在信息板。
