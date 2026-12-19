@@ -420,14 +420,19 @@ a.cal-dev:hover{text-decoration:underline}
 .cal-li b a{color:inherit;text-decoration:none;border-bottom:1px dotted #b3a98f}
 .cal-li b a:hover{border-bottom-color:currentColor}
 .cal-empty-side{font-size:11.5px;color:var(--muted)}
-.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:11px;color:var(--muted)}
-.cal-lg{display:inline-flex;align-items:center;gap:4px}
-.cal-legend button.cal-lg{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
-.cal-legend button.cal-lg:hover{color:var(--ink)}
+.cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--ink);background:var(--paper);font-size:12px;color:var(--ink)}
+.cal-lg-title{display:inline-flex;align-items:baseline;gap:6px;margin-right:2px;font-size:11px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.cal-lg-title small{font-weight:400;font-size:10.5px;color:var(--muted);letter-spacing:0}
+.cal-lg{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border:1px solid #b9b09a;border-radius:999px;background:var(--card);font:inherit;font-size:11.5px;line-height:1.3;color:var(--ink);cursor:pointer;user-select:none}
+.cal-legend button.cal-lg:hover{border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .cal-legend button.cal-lg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.cal-legend button.cal-lg.off{opacity:.4;text-decoration:line-through}
+.cal-legend button.cal-lg::after{content:"✓";font-size:10px;color:var(--green);margin-left:1px}
+.cal-legend button.cal-lg.off{opacity:.5;border-style:dashed;text-decoration:line-through;background:transparent}
 .cal-legend button.cal-lg.off i{background:transparent;border-left-color:#c9c1ad}
-.cal-lg-tip{font-size:10.5px;color:var(--muted)}
+.cal-legend button.cal-lg.off::after{content:"×";color:var(--muted)}
+.cal-lg-reset{margin-left:auto;padding:4px 10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-size:11px;cursor:pointer;border-radius:3px}
+.cal-lg-reset:hover{background:var(--accent);border-color:var(--accent)}
+.cal-lg-reset[hidden]{display:none}
 .cal-lg i{display:inline-block;width:10px;height:10px;border-left:3px solid #999;background:#efebe1}
 .cal-lg i.k-holiday{border-left-color:var(--accent);background:#ffe4d3}
 .cal-lg i.k-school{border-left-color:var(--green);background:#e2efe5}
@@ -450,6 +455,10 @@ a.cal-dev:hover{text-decoration:underline}
   .cal-h{font-size:18px}
   .cal-big{font-size:21px}
   .cal-ctrl select{max-width:170px}
+  .cal-legend{padding:9px 10px;gap:6px 6px}
+  .cal-lg-title{flex-basis:100%}
+  .cal-lg{font-size:11px;padding:4px 8px 4px 6px}
+  .cal-lg-reset{margin-left:0}
 }
 </style>
 </head>
@@ -502,6 +511,17 @@ a.cal-dev:hover{text-decoration:underline}
       <button type="button" id="calToday">回到今天</button>
     </div>
   </div>
+  <div class="cal-legend" id="calLegend" role="group" aria-label="选择显示哪些类别">
+    <span class="cal-lg-title">显示内容<small>点一下隐藏 / 恢复</small></span>
+    <button type="button" class="cal-lg" data-kind="school" aria-pressed="true"><i class="k-school"></i>开学 / 报到</button>
+    <button type="button" class="cal-lg" data-kind="holiday" aria-pressed="true"><i class="k-holiday"></i>放假</button>
+    <button type="button" class="cal-lg" data-kind="practice" aria-pressed="true"><i class="k-practice"></i>实践周</button>
+    <button type="button" class="cal-lg" data-kind="activity" aria-pressed="true"><i class="k-activity"></i>活动</button>
+    <button type="button" class="cal-lg" data-kind="exam" aria-pressed="true"><i class="k-exam"></i>考试</button>
+    <button type="button" class="cal-lg" data-kind="notice" aria-pressed="true"><i class="k-notice"></i>学校通知</button>
+    <button type="button" class="cal-lg" data-kind="other" aria-pressed="true"><i class="k-other"></i>节日 / 其他</button>
+    <button type="button" class="cal-lg-reset" id="calReset" hidden>全部显示</button>
+  </div>
   <div class="cal-now" id="calNow"></div>
   <div class="cal-body">
     <div class="cal-main">
@@ -513,16 +533,6 @@ a.cal-dev:hover{text-decoration:underline}
       <div class="cal-grid" id="calGrid"></div>
     </div>
     <div class="cal-side" id="calSide"></div>
-  </div>
-  <div class="cal-legend" id="calLegend" role="group" aria-label="点一下显示或隐藏哪一类">
-    <button type="button" class="cal-lg" data-kind="school" aria-pressed="true"><i class="k-school"></i>开学 / 报到</button>
-    <button type="button" class="cal-lg" data-kind="holiday" aria-pressed="true"><i class="k-holiday"></i>放假</button>
-    <button type="button" class="cal-lg" data-kind="practice" aria-pressed="true"><i class="k-practice"></i>实践周</button>
-    <button type="button" class="cal-lg" data-kind="activity" aria-pressed="true"><i class="k-activity"></i>活动</button>
-    <button type="button" class="cal-lg" data-kind="exam" aria-pressed="true"><i class="k-exam"></i>考试</button>
-    <button type="button" class="cal-lg" data-kind="notice" aria-pressed="true"><i class="k-notice"></i>学校通知</button>
-    <button type="button" class="cal-lg" data-kind="other" aria-pressed="true"><i class="k-other"></i>节日 / 其他</button>
-    <span class="cal-lg-tip">点一下图例，就能隐藏或显示这一类</span>
   </div>
   <p class="cal-foot" id="calFoot"></p>
 </section>
@@ -1229,7 +1239,7 @@ a.cal-dev:hover{text-decoration:underline}
     sideEl.appendChild(card);
     var card2 = el('div', 'cal-card');
     card2.appendChild(el('h4', null, '怎么看这张表'));
-    card2.appendChild(el('p', 'cal-empty-side', '一格里是一天；左边一列是第几周。今天有黑框，当前周是橙色。带颜色的条是当天的事，鼠标停在上面能看到完整日期。点下面的图例可以隐藏或显示某一类，只记在这台设备的浏览器里。'));
+    card2.appendChild(el('p', 'cal-empty-side', '一格里是一天；左边一列是第几周。今天有黑框，当前周是橙色。带颜色的条是当天的事，鼠标停在上面能看到完整日期。点上方的「显示内容」色块可以隐藏或显示某一类，只记在这台设备的浏览器里。'));
     sideEl.appendChild(card2);
   }
 
@@ -1315,13 +1325,17 @@ a.cal-dev:hover{text-decoration:underline}
 
   var legendEl = document.getElementById('calLegend');
   var legendBtns = legendEl ? legendEl.querySelectorAll('button[data-kind]') : [];
+  var resetBtn = document.getElementById('calReset');
   function syncLegend() {
+    var anyOff = false;
     for (var i = 0; i < legendBtns.length; i++) {
       var k = legendBtns[i].getAttribute('data-kind');
       var off = !!hidden[k];
+      if (off) anyOff = true;
       legendBtns[i].classList.toggle('off', off);
       legendBtns[i].setAttribute('aria-pressed', off ? 'false' : 'true');
     }
+    if (resetBtn) resetBtn.hidden = !anyOff;
   }
   for (var li = 0; li < legendBtns.length; li++) {
     legendBtns[li].addEventListener('click', function () {
@@ -1332,6 +1346,12 @@ a.cal-dev:hover{text-decoration:underline}
       render();
     });
   }
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    hidden = {};
+    saveHidden();
+    syncLegend();
+    render();
+  });
   syncLegend();
 
   setViewFromIdx(clampMonth(byId(sel.value), monthIdx(TODAY)));

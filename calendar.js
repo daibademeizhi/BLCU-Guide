@@ -169,7 +169,7 @@
     sideEl.appendChild(card);
     var card2 = el('div', 'cal-card');
     card2.appendChild(el('h4', null, '怎么看这张表'));
-    card2.appendChild(el('p', 'cal-empty-side', '一格里是一天；左边一列是第几周。今天有黑框，当前周是橙色。带颜色的条是当天的事，鼠标停在上面能看到完整日期。点下面的图例可以隐藏或显示某一类，只记在这台设备的浏览器里。'));
+    card2.appendChild(el('p', 'cal-empty-side', '一格里是一天；左边一列是第几周。今天有黑框，当前周是橙色。带颜色的条是当天的事，鼠标停在上面能看到完整日期。点上方的「显示内容」色块可以隐藏或显示某一类，只记在这台设备的浏览器里。'));
     sideEl.appendChild(card2);
   }
 
@@ -255,13 +255,17 @@
 
   var legendEl = document.getElementById('calLegend');
   var legendBtns = legendEl ? legendEl.querySelectorAll('button[data-kind]') : [];
+  var resetBtn = document.getElementById('calReset');
   function syncLegend() {
+    var anyOff = false;
     for (var i = 0; i < legendBtns.length; i++) {
       var k = legendBtns[i].getAttribute('data-kind');
       var off = !!hidden[k];
+      if (off) anyOff = true;
       legendBtns[i].classList.toggle('off', off);
       legendBtns[i].setAttribute('aria-pressed', off ? 'false' : 'true');
     }
+    if (resetBtn) resetBtn.hidden = !anyOff;
   }
   for (var li = 0; li < legendBtns.length; li++) {
     legendBtns[li].addEventListener('click', function () {
@@ -272,6 +276,12 @@
       render();
     });
   }
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    hidden = {};
+    saveHidden();
+    syncLegend();
+    render();
+  });
   syncLegend();
 
   setViewFromIdx(clampMonth(byId(sel.value), monthIdx(TODAY)));
