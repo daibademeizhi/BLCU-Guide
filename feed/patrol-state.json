@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T19:40:55+08:00",
+  "updatedAt": "2026-12-21T17:41:53+08:00",
   "note": "每周巡检只记录已见过的官网条目；不包含未确认的新条目摘要。",
   "seen": {
     "http://hqfw.blcu.edu.cn/dsh/Pchome/newsInfoDesc/11eaa9e8-7a35-4638-93f1-b33600bc4b77": {
@@ -122,6 +122,11 @@
       "title": "第35届职业韩国语能力考试公告",
       "source": "OK-TEST 官网",
       "firstSeen": "2026-12-17"
+    },
+    "http://www.oktest.org.cn/htm/7018/234716.html": {
+      "title": "关于公告第35届职业韩国语能力考试成绩及领取证书、成绩单的通知",
+      "source": "OK-TEST 官网",
+      "firstSeen": "2026-12-21"
     },
     "https://cet.neea.edu.cn/html1/report/2306/117-1.htm": {
       "title": "全国大学日语四六级考试、全国大学俄语四六级考试新版考试大纲将于2024年启用",
